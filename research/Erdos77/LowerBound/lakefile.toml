@@ -1,0 +1,16 @@
+name = "erdos77_lower"
+version = "0.1.0"
+defaultTargets = ["Erdos77Lower"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "formal_conjectures"
+git = "https://github.com/google-deepmind/formal-conjectures.git"
+rev = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+
+[[lean_lib]]
+name = "Erdos77Lower"
+roots = ["Lower", "Hypergraph", "Spencer", "LocalBound", "Extraction", "TraceRoute", "Recolour", "TraceSize", "LinearTrace", "Scalar", "Degree", "Leaf", "Overlap", "OverlapTarget", "TreeCount", "Avoidance", "Threshold", "TreeCost", "Experiment", "Thinning", "Planting", "Block", "Hit", "Pointed", "TraceCover", "Anchored", "Reduction", "Obligations", "Cutoff", "Proposed", "Canonical", "Priority", "CanonicalLoss", "ProductBlock", "Ranks", "Audit", "CliqueCounts", "CycleBudget", "RareBudget", "Cycles", "RareCases", "Events", "Cluster", "LocalBits", "CycleCost", "Rare", "DrawBits", "DrawProduct", "Charge", "Shapes", "Encoding", "Embed", "TraceBlocks", "TreeNumeric", "PriorityJoint", "PriorityCharge", "GridProduct", "GridSurvival", "GridWitness", "WeightedPlacements", "PlacementBound", "Improvement", "TreeProduct", "TreeGeometry", "LeafLoss", "IntegratedThinning", "GridIntegral", "GridCharge", "GridStrict", "GridSplit", "GridAtoms", "GridNodes", "GridEvents", "GridRisk", "GridPlant", "GridSingle", "ReplaceLeaf", "TreeWitness", "GridFailure", "GridAverage", "RiskSum", "CostCutoffs", "CostCancel", "GridPath", "PathFamily", "PayMean", "PayWitness", "Outside", "TreePrice", "StrictBound", "Suppression", "MainBound", "PlantSuppression", "GridDanger", "Hazards", "HazardCost", "HazardTotal", "PathBudget", "PathCost", "HazardCover", "GridSinglePrice", "OtherTests", "PlantAverage", "Distortion", "FamilyCutoffs", "RiskBudget", "CandidatePrice", "TransitionCover", "AverageProof", "VerifiedLower"]

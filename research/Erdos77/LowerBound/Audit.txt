@@ -1,0 +1,105 @@
+Erdos77Bounds.verified_lower :
+  ∀ᶠ (k : ℕ) in Filter.atTop,
+    √2 / Real.exp 1 * √2 ^ k * (↑k + Real.log ↑k / 2 + Real.log (2 * Real.pi) / 2 - 2.967) <
+      ↑(SimpleGraph.diagonalRamsey k)
+theorem Erdos77Bounds.verified_lower : ∀ᶠ (k : ℕ) in Filter.atTop,
+  √2 / Real.exp 1 * √2 ^ k * (↑k + Real.log ↑k / 2 + Real.log (2 * Real.pi) / 2 - 2.967) <
+    ↑(SimpleGraph.diagonalRamsey k) :=
+improvement_of_suppression suppression_verified
+def SimpleGraph.diagonalRamsey : ℕ → ℕ :=
+fun k => SimpleGraph.classicalRamsey k k
+def SimpleGraph.classicalRamsey : ℕ → ℕ → ℕ :=
+fun k l => (SimpleGraph.completeGraph (Fin k)).graphRamsey (SimpleGraph.completeGraph (Fin l))
+def SimpleGraph.graphRamsey.{u_1, u_2} : {α : Type u_1} →
+  {β : Type u_2} → [Fintype α] → [Fintype β] → SimpleGraph α → SimpleGraph β → ℕ :=
+fun {α} {β} [Fintype α] [Fintype β] G H => sInf {n | ∀ (C : SimpleGraph (Fin n)), G.IsContained C ∨ H.IsContained Cᶜ}
+'Erdos77Bounds.verified_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos77Bounds.suppression_verified : suppressionInputs
+'Erdos77Bounds.suppression_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos77Bounds.rare_verified {r : ℝ} (hr : 0 < r) (hr' : r < 1) :
+  ∀ᶠ (k : ℕ) in Filter.atTop,
+    have n := ⌊ramseyTarget k⌋₊;
+    have m := k.choose 2;
+    have p := 10 * Real.log ↑m / ↑m;
+    have D := ⌈300 * Real.log ↑m⌉₊;
+    have h := ⌈5 * Real.log ↑m / -Real.log r⌉₊;
+    rareEstimate (Finset.powersetCard k Finset.univ) pairsIn p h D (1 + D * h) ↑m
+'Erdos77Bounds.rare_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos77Bounds.FamilyBound.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos77Bounds.lossEstimate_of_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos77Bounds.suppressed_of_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos77Bounds.Geometry.grid_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos77Bounds.placement_of_suppression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos77Bounds.pointed_of_placement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos77Bounds.FamilyBound.risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos77Bounds.grid_single_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos77Bounds.family_cutoffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos77Bounds.grid_danger_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos77Bounds.Geometry.strict_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos77Bounds.gridCharge_strict_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos77Bounds.bad_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos77Bounds.factorial_lower {k : ℕ} (hk : 3 ≤ k) :
+  spencerScale k ^ (1 / ↑(k - 2)) + 2 < ↑(SimpleGraph.diagonalRamsey k)
+Erdos77Bounds.linear_lower {c : ℝ} (hc : c < √2 / Real.exp 1) :
+  ∀ᶠ (k : ℕ) in Filter.atTop, c * ↑k * √2 ^ k < ↑(SimpleGraph.diagonalRamsey k)
+Erdos77Bounds.proposed_lower (h : massInputs) :
+  ∀ᶠ (k : ℕ) in Filter.atTop,
+    √2 / Real.exp 1 * √2 ^ k * (↑k + Real.log ↑k / 2 + Real.log (2 * Real.pi) / 2 - 2.967) <
+      ↑(SimpleGraph.diagonalRamsey k)
+def Erdos77Bounds.massInputs : Prop :=
+∀ (b : ℝ),
+  0 < b →
+    b < 0.4 →
+      mapRate b (g b) < 1 →
+        ∀ᶠ (k : ℕ) in Filter.atTop,
+          have n := ⌊ramseyTarget k⌋₊;
+          have m := k.choose 2;
+          have I := Finset.powersetCard k Finset.univ;
+          have p := 10 * Real.log ↑m / ↑m;
+          have D := ⌈300 * Real.log ↑m⌉₊;
+          have r := mapRate b (g b);
+          have h := ⌈5 * Real.log ↑m / -Real.log r⌉₊;
+          have H := 1 + D * h;
+          ↑((n - 2).choose (k - 2)) * 2 / 2 ^ m < b →
+            ∑ j ∈ Finset.Ico 3 k, overlapTerm n k j ≤ 1 / 2 ^ (↑k / 8) →
+              0 < p →
+                p < 1 →
+                  0 < D →
+                    0 < h →
+                      H ≤ m →
+                        (∀ (s : ℕ), rootFactor (↑m) r s = if s < h then 1 / ↑m ^ 5 else 1) →
+                          rareEstimate I pairsIn p h D H ↑m ∧ pointedEstimate I pairsIn p h D H (↑m) b
+def Erdos77Bounds.rareEstimate.{u_1, u_2} : {V : Type u_1} →
+  {ι : Type u_2} → [Fintype V] → [DecidableEq V] → Finset ι → (ι → Finset V) → ℝ → ℕ → ℕ → ℕ → ℝ → Prop :=
+fun {V} {ι} [Fintype V] [DecidableEq V] I E p h D H m =>
+  ∀ (S : Finset V),
+    (∀ T ⊂ S, stableOn (scaleZ m) (guardedMass I E p h D H) T) →
+      ∀ v ∈ S, ∑ y, exceptionalLoss I E h p (guardOn I E D H) S v y ≤ 1 / m ^ 4 * guardedMass I E p h D H (S.erase v)
+def Erdos77Bounds.pointedEstimate.{u_1, u_2} : {V : Type u_1} →
+  {ι : Type u_2} →
+    [Fintype V] →
+      [DecidableEq V] → Finset ι → (ι → Finset V) → ℝ → ℕ → ℕ → ℕ → ℝ → ℝ → [Fintype ι] → [DecidableEq ι] → Prop :=
+fun {V} {ι} [Fintype V] [DecidableEq V] I E p h D H m b [Fintype ι] [DecidableEq ι] =>
+  ∀ (S : Finset V),
+    (∀ T ⊂ S, stableOn (scaleZ m) (guardedMass I E p h D H) T) →
+      ∀ v ∈ S,
+        ∀ i ∈ Finset.range H,
+          ∃ code,
+            ∀ (f : Pointing (i + 1)),
+              labelledMass (withPriority (Priorities V ι) (traceLoss I E h p (guardOn I E D H) S v (i + 1))) code f ≤
+                perPoint m b (g b) (i + 1) f * guardedMass I E p h D H (S.erase v)
+'Erdos77Bounds.factorial_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos77Bounds.linear_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos77Bounds.proposed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos77Bounds.pointed_of_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos77Bounds.traceAt.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos77Bounds.priorityWins_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos77Bounds.gridRanks_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos77Bounds.SupportedEvents.product_block_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos77Bounds.planting_thinning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos77Bounds.eventually_target_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos77Bounds.weighted_parent_maps_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos77Bounds.weight_average_le_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Kernel replay passed for 110 proof modules (1432 theorem declarations).
+Checked Erdos77Bounds.verified_lower against the external dependencies.
