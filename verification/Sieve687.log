@@ -1,0 +1,3 @@
+'Erdos687.Quant.quantitative_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos687.Quant.lower_isBigO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos687.rankin_strong' depends on axioms: [propext, Classical.choice, Quot.sound]

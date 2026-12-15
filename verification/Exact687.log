@@ -1,0 +1,7 @@
+'PrimeWalk.Exact.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWalk.Exact.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWalk.Exact.one_observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWalk.Exact.exact_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWalk.Exact.pi_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWalk.Exact.superlog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWalk.Exact.polynomial_steps' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,9 @@
+C0 > 0.45854
+Endpoint 1 passed
+Endpoint 2 passed
+Endpoint 3 passed
+Endpoint 4 passed
+Endpoint 5 passed
+Endpoint 6 passed
+Integral < 0.01317. The lower bound in (11) exceeds 0.4453.
+Conditional exponent 1 + exp(-0.4453) < 1.641.

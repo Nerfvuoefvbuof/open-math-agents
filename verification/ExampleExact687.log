@@ -1,0 +1,9 @@
+Y(3) = 3 certified
+  m= 3: signal/threshold >= 2^(111)
+  m= 5: signal/threshold < 2^(-59)
+Y(5) = 5 certified
+  m= 5: signal/threshold >= 2^(133)
+  m= 7: signal/threshold < 2^(-56)
+Y(7) = 9 certified
+  m= 9: signal/threshold >= 2^(154)
+  m=11: signal/threshold < 2^(-52)

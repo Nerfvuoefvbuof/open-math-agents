@@ -1,0 +1,6 @@
+'PrimeWalk.local_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWalk.Y_lt_two_pow_primeCounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWalk.accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWalk.equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWalk.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos687.id_isLittleO_Y' depends on axioms: [propext, Classical.choice, Quot.sound]

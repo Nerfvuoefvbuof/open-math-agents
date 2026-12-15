@@ -1,0 +1,7 @@
+Total limiting agreement weight < 1.3061
+1.5075 < sigma_* < 1.5076, G_beta > 0.4568
+v - 0.4568 v^2 < 0.4696 for v >= 1.507
+Jensen lower bound I > 0.382592
+Lower bound > 0.3088 exceeds 0.307 + 2/10000
+2.197 < new sigma_* < 2.198, new G_beta > 0.4034
+All 118 bins passed. Combined limiting lower bound > 0.260
