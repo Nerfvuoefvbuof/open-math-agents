@@ -1,5 +1,18 @@
 # Erdős 161(i) · Partial results for triples
 
+**Can both colors have exactly 78 omitted triples at every position?** The [two-color argument](Capacity.md) proves that this requires $T<7(2^w+6)$ when $A=aT^2=78s+w$, $w=\log_2 T+O(1)$ and $N\ge2^A$, for large $T$. It couples single-position replacements in exact surviving tuples. Equality at both prices also forces [a bound on every subset of positions](Equality.md).
+
+**Two sizes 70 positions apart.** For odd $j$, put $w=78j$, $K=2^w$ and fix $a\ge2^{42}$ divisible by 78. Each size has its own budget $A=aT^2$ and price $s=(A-w)/78$.
+
+| Size | Consequence for simultaneous degree 78 |
+| --- | --- |
+| $7(K+6)$ | Impossible for all sufficiently large $j$. |
+| $7(K-4)$ | Fewer than 2730 positions across both patterns can lie outside complete 14-point components. |
+
+The [neighboring-size argument](Boundary.md) shows that excluding simultaneous equality at the smaller size for some fixed $a$ would decide the triples endpoint. It remains open even if every component has fourteen positions. If simultaneous equality holds at that size, [the host must split](Host.md) into two nearly monochromatic sets of opposite colors covering all but $o(N)$ vertices. At the [original sizes](Fourteen.md), simultaneous equality forces each such set to occupy at least $5/252-o(1)$ of the host.
+
+Lean verifies the [subset theorem](Erdos161Equality.lean), [inequalities for the update laws](Erdos161Capacity.lean) and [finite construction checks](Erdos161Boundary.lean). The probabilistic coupling, entropy argument and conditional construction are written proofs.
+
 **How much improvement would decide the problem?** Fix an integer $a\ge2^{42}$ in advance, $A=aT^2$, $N\ge2^A$. The [rate reduction](Threshold.md) proves that **either** of these lower bounds on the normalized saving from $3/5$, with a constant $c>0$ and all sufficiently large starting prices in the middle interval, would imply a uniform positive saving after choosing a suitable fixed coefficient.
 
 | Starting prices | Sufficient saving |
