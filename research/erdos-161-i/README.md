@@ -1,5 +1,17 @@
 # Erdős 161(i) · Partial results for triples
 
+**Control of exceptional covering edges.** In the local question below, call a graph edge heavy if it has at least $13n/14$ red completions. Set aside red triples already covered by heavy edges. Assign each remaining red triple to any one of its covering edges.
+
+* [Necessary structure](Edges.md). With $n\ge2^{t^2}$, graph density at most $K/t$ and the 26-vertex test, absence of a blue $t$-clique forces a set of $\Omega_K(t^2/\log t)$ vertices where every pair is an exceptional edge with at least $\sqrt n$ assigned red completions. In particular, if the exceptional edges contain no graph clique of order $t$, the blue $t$-clique follows.
+* [Counting the edges that carry these assignments](Edges.md#4-edges-carrying-substantial-assignments) improves the exponent in the earlier density criterion to less than $1647K$. For $1<K<2$, a separate cutoff closer to one forces $\Omega_{K,\delta}(n^2/t^2)$ exceptional edges, each carrying $\Omega_{K,\delta}(n/t^3)$ assignments.
+* A [conditional example](EdgeExample.md) explains why forcing density of order $t^{-2+\rho}$ for a fixed $\rho>0$ would imply a quadratic-exponent Ramsey bound for red four-cliques against blue cliques. The [integer script](check_batches_edges.py) checks its fourteen local counts.
+
+The [Lean checks](Erdos161Edges.lean) verify finite parts of the argument. The sampling and graph proofs are written. The full triples question remains open. After building Erdos161Routing.olean, run
+
+~~~sh
+lake env lean -o Erdos161Edges.olean Erdos161Edges.lean
+~~~
+
 **Local counts and blue cliques.** The proposed quadratic exponent for arbitrary covering graphs remains open. Let $G$ have edge density at most $K/t$ and contain a pair from every red triple.
 
 * [Three counts suffice for the reduction](Routing.md). One can keep just the lower bounds of 494, 572 and 650 blue triples on every set of 25, 26 and 27 vertices, respectively, with a change in the exponent constant. The same Ramsey question governs first-price exclusion of sparse exact cycles.
