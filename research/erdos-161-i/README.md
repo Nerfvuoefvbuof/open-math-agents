@@ -1,4 +1,6 @@
-# Erdős 161(i) · Partial result for triples
+# Erdős 161(i) · Partial results for triples
+
+The [second Lean file](Erdos161Links.lean) verifies two restrictions on any coloring that could establish a jump and an exact converse for a family of weighted tests. The [proof overview](Links.md) explains both restrictions. A [separate construction](Range.md) shows why even an exponential range of the weighted tests can still allow large monochromatic sets. The construction is a written proof and has not been formalized in Lean.
 
 **The case of triples at zero density remains open.** The [Lean file](Erdos161Multiplicity.lean) proves that there is no jump for triples exactly when a lower bound on the number of monochromatic sets holds. It neither assumes that bound nor decides whether it is true.
 
