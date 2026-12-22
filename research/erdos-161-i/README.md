@@ -1,6 +1,10 @@
 # Erdős 161(i) · Partial results for triples
 
-**Latest results.** The [structural proof](Structure.md) establishes a quadratic Ramsey bound for binary trees and a theorem for transferring clique counts between colorings. The [Lean file](Erdos161Structure.lean) verifies both. The same note gives a separate application to pair labels and a five-cycle example showing why the tree hypothesis matters.
+**Latest results for arbitrary colorings.** If one color has no $k$-clique, a single family of constraints on $2k$ positions produces more than $k/3$ disjoint triples with local color imbalances. At least half of the surviving tuples exhibit at least half of these imbalances together. The [Lean file](Erdos161Local.lean) proves this for arbitrary starting families of tuples and gives a stronger estimate for patterns with few missing constraints. The [proof and scale criterion](Local.md) explain how a bound on the sum of these imbalances across scales would decide the endpoint. Proving that bound or disproving it remains open.
+
+Two written proofs show how [tests on triples crossing a split](Mixed.md) can force a monochromatic set, and [why the earlier tree comparison can fail](Barrier.md) on every large subset of a coloring that passes the new local tests. These written results and the scale criterion in Section 4 of the new note have not been formalized in Lean.
+
+**Earlier results.** The [structural proof](Structure.md) establishes a quadratic Ramsey bound for binary trees and a theorem for transferring clique counts between colorings. The [Lean file](Erdos161Structure.lean) verifies both. The same note gives a separate application to pair labels and a five-cycle example showing why the tree hypothesis matters.
 
 The [second Lean file](Erdos161Links.lean) verifies two restrictions on any coloring that could establish a jump and an exact converse for a family of weighted tests. The [proof overview](Links.md) explains both restrictions. A [separate construction](Range.md) shows why even an exponential range of the weighted tests can still allow large monochromatic sets. The construction is a written proof and has not been formalized in Lean.
 
