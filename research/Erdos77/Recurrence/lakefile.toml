@@ -1,0 +1,16 @@
+name = "erdos77_recurrence"
+version = "1.0.0"
+defaultTargets = ["Gap"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "formal_conjectures"
+git = "https://github.com/google-deepmind/formal-conjectures.git"
+rev = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+
+[[lean_lib]]
+name = "Gap"
+roots = ["Lower", "RamseyLog", "Cap", "MixedCore", "DualTable", "Stability", "Attainment", "Deficit", "TileLimit", "Cloning", "Critical", "Joins", "ManyCopies", "Agreement", "TwoLevels", "Obstruction", "FlatRate", "Recurring", "Overlap", "TwoSides", "Resilience", "Crossing", "Core", "Improved", "Refined", "Profile0", "Profile1", "Profile3", "Profile5", "WeightedExtra", "WeightedPlus", "Sharp", "Transfer", "UpperBound", "Fine", "Stage", "CheckAlternate", "CheckInner", "Wide", "Closure", "WideBound", "PrimeCost", "PriceQ0", "PriceQ2", "Iterated", "IterBound", "Gap"]
