@@ -1,6 +1,12 @@
 # Erdős 161(i) · Partial results for triples
 
-**Latest results on consecutive scales.** The [joint estimate](Bands.md) bounds any run of intermediate scales in either color. For two consecutive scales the coefficient is $3/5$, improving on the $2/3$ from adding two separate estimates. [Lean](Erdos161Bands.lean) verifies the full formula. The [single-penalty test](Matching.md) and its [Lean proof](Erdos161Matching.lean) show that finding an optimum with even one position outside a matching of omitted triples would suffice, with the stated uniform quantifiers.
+**Two consecutive scales below $0.6$.** The [budget comparison](Choice.md) gives a fixed improvement for every coloring when the coefficient can be chosen from a short list. One of three choices gives at most $(56/95)(AT+1)$ simultaneously for both colors and all consecutive pairs. For a prescribed color one of two choices gives $(38/65)(AT+1)$. The [Lean proof](Erdos161Choice.lean) includes arbitrary choices among ties.
+
+With the coefficient fixed in advance, a [replacement count](Twins.md) gives a [Lean-verified](Erdos161Twins.lean) bound of $0.59AT$ when $10s\le A<11s$, $384\cdot2^{A-10s}\le T$ and the stated size conditions hold. It also gives bounds at other integer ratios. For **arbitrary** pairs, a [written entropy argument](Saving.md) saves at least $0.19T\log_2 T$ from $0.6AT$ for large $T$ in one color. This saving vanishes after normalization. A [conditional construction at nearby tuple sizes](Aligned.md) gives a strict inequality that would suffice on a prescribed sequence of dyadic pairs.
+
+**The unresolved step** is a fixed normalized saving for all colorings and all intermediate pairs with one coefficient chosen in advance. Neither the choice among three budgets nor the logarithmic saving establishes this.
+
+**Consecutive scales.** The [joint estimate](Bands.md) bounds any run of intermediate scales in either color. For two consecutive scales the coefficient is $3/5$, improving on the $2/3$ from adding two separate estimates. [Lean](Erdos161Bands.lean) verifies the full formula. The [single-penalty test](Matching.md) and its [Lean proof](Erdos161Matching.lean) show that finding an optimum with even one position outside a matching of omitted triples would suffice, with the stated uniform quantifiers.
 
 A [test at a single intermediate scale](Exact.md) leaves a concrete objective. At the specified scale $q_s\le 2T$ always. In some color it would suffice to get **any strict inequality**, even with no lower bound on the saving. The written proof describes why disjoint groups of five would otherwise arise.
 
