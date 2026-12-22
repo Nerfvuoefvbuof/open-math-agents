@@ -1,5 +1,21 @@
 # Erdős 161(i) · Partial results for triples
 
+**Where can the crossing triples go?** The full triples case remains open. A crossing triple here uses two vertices in a source part and one vertex in a destination part, in the minority color of the region. At the smaller size under the complete-group hypotheses below, we can exclude several forms of concentration in arbitrary colorings.
+
+* Even [without near equality](Destinations.md#6-a-restriction-without-near-equality), removing any $o(T)$ parts leaves the full leading lower bound on the crossing count among the remaining parts.
+* Near the lower bound, [a typical part splits into smaller sets](Tags.md) called tags. Almost every pair within a tag makes a minority triple with almost every vertex of one destination part. After discarding a vanishing fraction of crossing triples, [each destination receives triples from at most 60 sources](Destinations.md).
+* For [one designated successor per source](Cliques.md), simultaneous two-price equality requires a scarcity of certain 16-cliques. With one long cycle the test uses 15-cliques. Conversely, [an exact single-cycle example](OneTarget.md) exists conditional on failure of $R_3(4,t)\le 2^{O(t^2)}$. This is a conditional reduction. No such failure is established here.
+
+Lean checks [the finite stability and counting inequalities](Erdos161Tags.lean) and [the recurrence bounds and clique scores](Erdos161OneTarget.lean). An [integer script](check_one_target.py) reproduces the complete margin tables. The probabilistic and asymptotic arguments are written proofs.
+
+After building `Erdos161Batches.olean`, run
+
+```sh
+lake env lean -o Erdos161Tags.olean Erdos161Tags.lean
+lake env lean -o Erdos161OneTarget.olean Erdos161OneTarget.lean
+python check_one_target.py
+```
+
 **How sparse can the minority triples be?** The triples endpoint remains open. At the smaller size $T=7(2^w-4)$, suppose the two first-price optima omit exactly the triples within groups of fourteen. We obtain three further restrictions for arbitrary colorings.
 
 * In each of the [two regions](Halves.md), [a set of $O(N^2/T^2)$ pairs](PairCover.md) covers all but $O(N^3/T^3)$ deviations from the prescribed colors. For every fixed $0<\epsilon<1$, at least a $1-\epsilon$ fraction of the groups can expand simultaneously to $\lfloor c_\epsilon\sqrt T\rfloor$ vertices each with no deviation among the selected vertices, for some $c_\epsilon>0$.
