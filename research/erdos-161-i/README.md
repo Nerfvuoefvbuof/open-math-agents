@@ -1,5 +1,17 @@
 # Erdős 161(i) · Partial results for triples
 
+**Local counts and blue cliques.** The proposed quadratic exponent for arbitrary covering graphs remains open. Let $G$ have edge density at most $K/t$ and contain a pair from every red triple.
+
+* [Three counts suffice for the reduction](Routing.md). One can keep just the lower bounds of 494, 572 and 650 blue triples on every set of 25, 26 and 27 vertices, respectively, with a change in the exponent constant. The same Ramsey question governs first-price exclusion of sparse exact cycles.
+* [Unconditional bound](Routing.md#2-a-bound-from-just-the-27-vertex-test). The 27-vertex test by itself forces a blue $t$-clique for $n\ge2^{O(t^5\log t)}$, even without $G$.
+* [A case at the quadratic exponent](Completions.md). For $n\ge2^{t^2}$ the 26-vertex test suffices if the graph edges with fewer than $13n/14$ red completions have density at most $t^{-A_K-1}$ among all pairs, for an explicit $A_K$. The argument also gives a necessary condition for arbitrary covering graphs. Even at [minimum graph size](Completions.md#5-why-the-edge-count-alone-is-difficult), the proposed unrestricted theorem would imply a quadratic-exponent bound for red four-cliques versus blue cliques.
+
+The [Lean certificate](Erdos161Routing.lean) checks the numerical and tree bounds. The extraction and Ramsey arguments are written proofs. After building Erdos161Cover.olean, run
+
+~~~sh
+lake env lean -o Erdos161Routing.olean Erdos161Routing.lean
+~~~
+
 **Exact single-cycle patterns.** The arbitrary-coloring case remains open. Assume that one region has $T/14$ parts of size at least $cN/T$ and each part sends all crossing minority triples to its successor in a single cycle. Use the [smaller test](Boundary.md#1-what-is-ruled-out-and-what-remains) and the first-price cost lower bounds in both colors.
 
 * [A two-way reduction for arbitrary sparse exact cycles](Cover.md) identifies the Ramsey question equivalent to exclusion under the two-price **cost bounds**. A graph of edge density at most $K/t$ covers every red triple. If every $v$-set for $15\le v\le28$ contains at least $\max(39v-582,78v-1456)$ blue triples, must $2^{C_K t^2}$ vertices force a blue $t$-clique? The bound remains open. The reverse construction gives cost bounds without determining the exact winning patterns.
