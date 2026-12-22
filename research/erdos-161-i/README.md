@@ -1,5 +1,13 @@
 # Erdős 161(i) · Partial results for triples
 
+**How sparse can the minority triples be?** The triples endpoint remains open. At the smaller size $T=7(2^w-4)$, suppose the two first-price optima omit exactly the triples within groups of fourteen. We obtain three further restrictions for arbitrary colorings.
+
+* In each of the [two regions](Halves.md), [a set of $O(N^2/T^2)$ pairs](PairCover.md) covers all but $O(N^3/T^3)$ deviations from the prescribed colors. For every fixed $0<\epsilon<1$, at least a $1-\epsilon$ fraction of the groups can expand simultaneously to $\lfloor c_\epsilon\sqrt T\rfloor$ vertices each with no deviation among the selected vertices, for some $c_\epsilon>0$.
+* [Minority triples using exactly two parts](Sparse.md) must account for at least $(882-o(1))/T^3$ of **all** triples of each region. At simultaneous two-price equality the bound rises to $(2205/2-o(1))/T^3$. Near the bound, almost every such triple has its third vertex in an outside part determined by the pair in the repeated part.
+* The [conditional construction](Batches.md) attains both the leading within-part coefficient $196$ and the relevant crossing coefficient in both colors if the quadratic Ramsey bound fails. It has no minority triples using three parts. The same note relates [the number of disjoint sets with all crossing triples red](Batches.md#7-how-many-separate-sets-can-there-be) to off-diagonal Ramsey bounds.
+
+These are written proofs. Lean verifies [finite optimizer and sampling inequalities](Erdos161Sparse.lean) and [the score calculations for the construction](Erdos161Batches.lean).
+
 **Complete 14-point groups at the smaller size.** The case remains open for arbitrary colorings. Put $K=2^w$ and $T=7(K-4)$ with the [integer parameters below](Boundary.md). If both first-price optima omit precisely all triples within disjoint groups of fourteen, the following restrictions hold for large $T$.
 
 * The [two regions in the host](Halves.md) cover all but $O(N/T)$ vertices. Each has size $N/2+O(N/\sqrt T)$ and minority density $O(T^{-2})$. On every subset of either region of size at least $\delta N$ for fixed $\delta>0$, that color has density at least $(196-o(1))/T^2$. This rules out simultaneous complete groups in vertex-transitive hosts.

@@ -205,18 +205,18 @@ We conclude that $\alpha=O(1/T)$. The deterministic sets $U,U^c$ have sizes $N/2
 ## 8. Locating the minority triples
 
 The same proof detects the complete groups within the large sets. Each $Z_R,Z_B$ in (1) can be partitioned into $T/14$ parts, allowing empty parts. For the red set, each part has size at most $2L$, and
-$
+$$
 \sum_J \#\{\text{red triples within part }J\}=O(N^3/T^3).
 \tag{11}
-$
+$$
 For the blue set exchange the colors. This locates a positive fraction of the rare triples, without assuming anything about triples spanning the two large sets.
 
 Indeed, in the final unweighted use of Section 5 partition $Z(X)$ by its contributing blocks $J$. In one block all triples of distinct vertices admitting the three successive legal moves must be blue. To bound the red exceptions, run the calculation of (7) with all three slots in that block. The last same-block error term is now absent. For loss at either of the two other slots after the first move, or for an oversized second fiber, the unused slot has at most fourteen choices in the block of the first slot. This replaces the factor $O(b)$ from (8) by $O(1/T)$. For loss at the last move reverse the first move as in Section 5. Its index is restricted to the block of the second slot, again costing $O(1/T)$ including the reverse proposal mass. In both cases (4) gives the other factor $O(1/T^2)$. Hence the expected sum in (11) is $O(N^3/T^3)$. Choose states giving this estimate, (1) and the size estimate simultaneously by Markov's inequality.
 
 In particular, **every** $W\subseteq Z_R$ of size at least $\delta N$, for any fixed $\delta>0$, has blue density at least
-$
+$$
 \frac{196-o(1)}{T^2}.
-$
+$$
 Write $n_J$ for its sizes in the parts. By convexity $\sum_J n_J^3\ge |W|^3/(T/14)^2$. Pass from ordered triples with repetition to distinct ones at cost $O(N^2)$, then use (11). Both errors are $o(N^3/T^2)$. Exchanging colors proves the companion result inside $Z_B$. Thus on these sets the order $T^{-2}$ is forced from both sides.
 
 A second consequence is an exclusion for vertex-transitive hosts. If the group of color-preserving permutations acts transitively on vertices, both $p$ and $q$ of Section 2 are constant since the exact laws, fibers and regularity are preserved. By (2) they both tend to $1/2$, contradicting (5) with $\eta=1/3$. More generally (3) and Section 7 give $\sum_{U^c}r_R+\sum_U r_B=O(N/T)$, so the distributions of a uniformly chosen entry of each exact tuple must be nearly disjoint.
