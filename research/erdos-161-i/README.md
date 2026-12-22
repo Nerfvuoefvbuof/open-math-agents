@@ -1,5 +1,11 @@
 # Erdős 161(i) · Partial results for triples
 
+**Latest results on consecutive scales.** The [joint estimate](Bands.md) bounds any run of intermediate scales in either color. For two consecutive scales the coefficient is $3/5$, improving on the $2/3$ from adding two separate estimates. [Lean](Erdos161Bands.lean) verifies the full formula. The [single-penalty test](Matching.md) and its [Lean proof](Erdos161Matching.lean) show that finding an optimum with even one position outside a matching of omitted triples would suffice, with the stated uniform quantifiers.
+
+A [test at a single intermediate scale](Exact.md) leaves a concrete objective. At the specified scale $q_s\le 2T$ always. In some color it would suffice to get **any strict inequality**, even with no lower bound on the saving. The written proof describes why disjoint groups of five would otherwise arise.
+
+The [conditional construction](Saturation.md) gives a sharper target on the original dyadic scales. If a jump exists, the joint constants can be approached even when the color changes at each scale. A fixed saving below $3/5$ on two consecutive middle scales, in the normalized worst case defined there, would settle the problem. This last implication is a written proof. Whether the saving holds is open.
+
 **Cumulative bounds for arbitrary colorings.** The [new Lean file](Erdos161Rows.lean) proves that one color satisfies the [desired bound for the initial scales](Rows.md#1-the-bound) through $ad/32$ whenever $a\ge 2^{34d+6}$ and the vertex set is sufficiently large. The same color works for all shorter intervals. The proof gives an explicit [multipartite Ramsey estimate](Rows.md#2-a-multipartite-estimate).
 
 A [written comparison between tuple sizes](Tails.md#2-a-bound-on-the-upper-end) also controls the largest scales in both colors at one of several sizes. The [middle interval test](Tails.md#3-an-equivalent-middle-interval-test) shows that it would suffice to bound the sum on the remaining interval, even allowing a different color at each scale. A [hypothetical jump](Tails.md#4-where-a-counterexample-would-have-to-spend-its-cost) would require this middle sum to stay large in symmetric colorings. The middle bound remains open.
