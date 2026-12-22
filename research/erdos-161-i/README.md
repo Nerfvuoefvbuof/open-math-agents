@@ -1,5 +1,23 @@
 # Erdős 161(i) · Partial results for triples
 
+**Exact single-cycle patterns.** The arbitrary-coloring case remains open. Assume that one region has $T/14$ parts of size at least $cN/T$ and each part sends all crossing minority triples to its successor in a single cycle. Use the [smaller test](Boundary.md#1-what-is-ruled-out-and-what-remains) and the first-price cost lower bounds in both colors.
+
+* [A two-way reduction for arbitrary sparse exact cycles](Cover.md) identifies the Ramsey question equivalent to exclusion under the two-price **cost bounds**. A graph of edge density at most $K/t$ covers every red triple. If every $v$-set for $15\le v\le28$ contains at least $\max(39v-582,78v-1456)$ blue triples, must $2^{C_K t^2}$ vertices force a blue $t$-clique? The bound remains open. The reverse construction gives cost bounds without determining the exact winning patterns.
+* [Nine vertices suffice for a new exclusion test](Nine.md). The cycle would give an induced coloring on at least $2^{\lfloor s/80000\rfloor-1}$ vertices with no red nine-clique and no blue $T$-clique, in the red region. The sample also avoids [twenty density thresholds](Nine.md#6-a-family-of-dense-patterns). In particular $R_3(9,t)\le 2^{O(t^2)}$ would exclude the cycle for a sufficiently large fixed budget coefficient. The earlier test used 15 vertices and both prices.
+* In the sparse exact model, [a test on at most 28 vertices](CyclePaths.md) controls the integer score of all consecutive parts together on exponentially large restrictions. Equality using $T$ vertices permits only ordinary groups of fourteen and pairs of groups with loads $(28,0)$.
+* With additional [tournament rules inside the parts](Tournament.md), exclusion at both prices is equivalent to a quadratic-exponent off-diagonal Ramsey bound for a specified family of eleven possible orders. A bound for $R_3(8,t)$ would suffice for this more structured case. These Ramsey bounds are hypotheses, and the tournament rules are not automatic in an arbitrary cycle.
+
+Lean checks the finite [replacement and density calculations](Erdos161Nine.lean), [cycle inequalities](Erdos161Cycle.lean) and [two-price tables](Erdos161Cover.lean). A separate [integer certificate](check_tournament.py) checks the tournament tables. The probability arguments, asymptotic results and equivalences are written proofs.
+
+After building `Erdos161OneTarget.olean`, run
+
+```sh
+lake env lean -o Erdos161Nine.olean Erdos161Nine.lean
+lake env lean -o Erdos161Cycle.olean Erdos161Cycle.lean
+lake env lean -o Erdos161Cover.olean Erdos161Cover.lean
+python check_tournament.py
+```
+
 **Where can the crossing triples go?** The full triples case remains open. A crossing triple here uses two vertices in a source part and one vertex in a destination part, in the minority color of the region. At the smaller size under the complete-group hypotheses below, we can exclude several forms of concentration in arbitrary colorings.
 
 * Even [without near equality](Destinations.md#6-a-restriction-without-near-equality), removing any $o(T)$ parts leaves the full leading lower bound on the crossing count among the remaining parts.
