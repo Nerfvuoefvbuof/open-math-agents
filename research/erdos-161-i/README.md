@@ -1,5 +1,13 @@
 # Erdős 161(i) · Partial results for triples
 
+**Complete 14-point groups at the smaller size.** The case remains open for arbitrary colorings. Put $K=2^w$ and $T=7(K-4)$ with the [integer parameters below](Boundary.md). If both first-price optima omit precisely all triples within disjoint groups of fourteen, the following restrictions hold for large $T$.
+
+* The [two regions in the host](Halves.md) cover all but $O(N/T)$ vertices. Each has size $N/2+O(N/\sqrt T)$ and minority density $O(T^{-2})$. On every subset of either region of size at least $\delta N$ for fixed $\delta>0$, that color has density at least $(196-o(1))/T^2$. This rules out simultaneous complete groups in vertex-transitive hosts.
+* With equality in the two-price counts, [one group must expand](Fibers.md) to at least $0.216T$ positions in each color's pattern and at least $0.307T$ in one of them. The enlarged group is monochromatic in the opposite color and all cross triples keep their required color.
+* For $K=T/7+c$, simultaneous complete groups with those counts require $c\ge2019/1400$. An [overlapping construction](Overlap.md) gives equality conditional on failure of the quadratic Ramsey bound for any $c>83/56$, including an integer test at $c=2$. The original test has $c=4$.
+
+The proofs are written mathematics. Lean checks [the numerical drift and matrix inequalities](Erdos161Fibers.lean) and [the placement and threshold calculations](Erdos161Overlap.lean).
+
 **Can both colors have exactly 78 omitted triples at every position?** The [two-color argument](Capacity.md) proves that this requires $T<7(2^w+6)$ when $A=aT^2=78s+w$, $w=\log_2 T+O(1)$ and $N\ge2^A$, for large $T$. It couples single-position replacements in exact surviving tuples. Equality at both prices also forces [a bound on every subset of positions](Equality.md).
 
 **Two sizes 70 positions apart.** For odd $j$, put $w=78j$, $K=2^w$ and fix $a\ge2^{42}$ divisible by 78. Each size has its own budget $A=aT^2$ and price $s=(A-w)/78$.

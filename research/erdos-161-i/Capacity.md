@@ -107,21 +107,21 @@ One can change the weights when the patterns are known. If neither admits any tr
 ## 6. A smaller additive loss
 
 If the aim is only to exclude simultaneous degree 78, we can charge a common vertex less by accounting for the other common vertices on its incident triples. The result for large $T$ in the regime of (2) is
-$
+$$
 \boxed{T<7(K+6).} \tag{5}
-$
+$$
 
 Start with weight $1/14$ per position in both colors and split it evenly over the 78 incidences at that position. For each vertex in a class of size **greater** than 14, give its share on each incident edge to the other two endpoints, half to each. By Section 2 at most one endpoint makes this transfer, and only classes of size at most six receive weight. The large classes now have weight zero, recipients have weight at most $1/14+1/28=3/28$ per position, and every class has total weight at most one. The combined weight is exactly $R=T/7$.
 
 Consider a paired state with $u$ common vertices, $0\le u\le19$. An omitted triple entirely within the common set cannot increase its total weight, since any transfer on it stays within that set. On all other omissions an incidence at a common vertex can gain at most $1/(28\cdot78)$. Across the two systems the number of these latter incidences is
-$
+$$
 u\left(156-\binom{u-1}2\right)
-$
+$$
 for $u>0$, since by exactness each triple in the common set is omitted on exactly one side. Consequently the combined weight on the common vertices is at most
-$
+$$
 \frac{2u}{14}+\frac{u(156-\binom{u-1}2)}{28\cdot78}
 \le\frac{11}{4}.
-$
+$$
 For $u=0$ this is immediate. For $1\le u\le19$ the numerator after clearing the denominator $28\cdot78$ has maximum 5985, below 6006.
 
 In Section 4 this replaces $38/7$ with $11/4$. Section 5 now gives $NK\ge D(T/7-11/2)$. Since $(1-D/N)T=o(1)$, this proves (5). In particular, if $T$ is a multiple of 70 and $K$ ends in 4 in decimal notation, the first multiple of 70 greater than $7K$ is excluded. The extra term involving $E$ in (1) comes from the original weights and is a separate bound.
