@@ -1,6 +1,16 @@
 # Erdős 161(i) · Partial results for triples
 
-**Growing scales with a budget fixed before the coloring.** For $A=aT^2$ and each color separately, [at most one dyadic starting scale](Separation.md) can violate $s q_s+2s q_{2s}\le(6/11)(AT+1)$. This holds at all growth rates and for all choices among ties. [Lean](Erdos161Separation.lean) verifies the result. The possible exception depends on the coloring. The [three-layer construction](Frontier.md) relates a further fixed improvement for the better of two adjacent starts to the approximate Ramsey problem.
+**A bound at every start for arbitrary colorings.** Fix $a\ge2^{42}$ in advance, $A=aT^2$ and $N\ge2^A$. For large $T$, [one color works at every positive integer start](Pattern.md), with all optimizer ties allowed.
+
+$$
+s q_s+2s q_{2s}\le \frac35AT-\max\{\delta(s)AT,\ 0.19T\log_2 T\}.
+$$
+
+The explicit $\delta(s)>0$ is independent of $T$ and the coloring. This gives a fixed improvement on **any preassigned finite interval** with the same $a$. The saving deteriorates as $s$ grows. [Lean](Erdos161Pattern.lean) checks the deficit and copying inequalities. The pattern construction and the simultaneous conclusion are written proofs.
+
+**A fixed $0.59$ bound if the size can vary.** For $20\mid T$, with the same budget $A$, one of $0.90T,0.95T,T$ works for both colors at every dyadic start. The chosen size can depend on the coloring. The [Lean proof](Erdos161Sizes.lean) uses the equivalent cap on active positions for the omission count. When the coefficient $a$ stays fixed as the size changes, the [written comparison](Sizes.md#3-keeping-the-coefficient-fixed-instead) locates all possible $0.59$ violations for a given color at a single dyadic start across the sizes from $0.65T$ through $T$ on a common host.
+
+**A stronger bound away from one start.** For $A=aT^2$ and each color separately, [at most one dyadic starting scale](Separation.md) can violate $s q_s+2s q_{2s}\le(6/11)(AT+1)$. This holds at all growth rates and for all choices among ties. [Lean](Erdos161Separation.lean) verifies the result. The possible exception depends on the coloring. The [three-layer construction](Frontier.md) relates a further fixed improvement for the better of two adjacent starts to the approximate Ramsey problem.
 
 **Growing intervals without an exception under additional hypotheses.** Take $a\ge2^{42}$ fixed and $N\ge2^A$. For large $T$ a single color has cost at most $0.55AT$ at every positive integer start through each applicable cutoff below.
 
@@ -19,7 +29,7 @@ The [row argument](Erdos161Traces.lean) and [finite VC dimension bound](Erdos161
 
 With the coefficient fixed in advance, a [replacement count](Twins.md) gives a [Lean-verified](Erdos161Twins.lean) bound of $0.59AT$ when $10s\le A<11s$, $384\cdot2^{A-10s}\le T$ and the stated size conditions hold. It also gives bounds at other integer ratios. For **arbitrary** pairs, a [written entropy argument](Saving.md) saves at least $0.19T\log_2 T$ from $0.6AT$ for large $T$ in one color. This saving vanishes after normalization. A [conditional construction at nearby tuple sizes](Aligned.md) gives a strict inequality that would suffice on a prescribed sequence of dyadic pairs.
 
-**The unresolved step** is a fixed normalized saving for all colorings and all intermediate pairs with one coefficient chosen in advance. The possible exceptional start remains uncontrolled for general colorings, even at a single prescribed dyadic start tending to infinity with $s=o(T^2)$.
+**The unresolved step** is a fixed normalized saving for all colorings and all intermediate pairs with one coefficient chosen in advance. For the possible exceptional start the new saving depends on the scale. Even at a single prescribed dyadic start tending to infinity with $s=o(T^2)$, a fixed positive saving remains open.
 
 **Consecutive scales.** The [joint estimate](Bands.md) bounds any run of intermediate scales in either color. For two consecutive scales the coefficient is $3/5$, improving on the $2/3$ from adding two separate estimates. [Lean](Erdos161Bands.lean) verifies the full formula. The [single-penalty test](Matching.md) and its [Lean proof](Erdos161Matching.lean) show that finding an optimum with even one position outside a matching of omitted triples would suffice, with the stated uniform quantifiers.
 
