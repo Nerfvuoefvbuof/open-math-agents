@@ -1,0 +1,69 @@
+# Erdős 161(i) · Partial result for triples
+
+**The case of triples at zero density remains open.** The [Lean file](Erdos161Multiplicity.lean) proves that there is no jump for triples exactly when a lower bound on the number of monochromatic sets holds. It neither assumes that bound nor decides whether it is true.
+
+For the [Left to Solve statement](https://lefttosolve.com/p/Erdos161.erdos_161.parts.i), two densities are equivalent if their thresholds have the same asymptotic order as the number of vertices tends to infinity. At density zero a set still needs at least one edge of each color. For instance, a three-element set has only one triple, so it fails the zero-density test.
+
+Write $I=[0,1/2)$ and $J=(0,1/2)$. The formal result gives the following classes.
+
+| Uniformity | Classes of densities |
+| --- | --- |
+| $t=1,2$ | One class $I$ |
+| $t=3$ | One class $I$ if the counting bound below holds. Otherwise the classes are $\{0\}$ and $J$. |
+| $t\ge 4$ | Two classes $\{0\}$ and $J$ |
+
+## Three equivalent statements
+
+1. For any fixed $\alpha\in J$, the triple thresholds at $0$ and $\alpha$ have the same asymptotic order.
+2. Some positive integer $A$ satisfies $R_3(k,k)\le 2^{Ak^2}$ for every positive integer $k$. Here $R_3(k,k)$ is the least order forcing a monochromatic $k$-set in any two-coloring of triples.
+3. Some integer $C\ge 0$ works for all positive integers $d$. For every sufficiently large $N$, in every two-coloring of the triples of an $N$-set, **at least one color** accounts for at least $2^{-Cd^3}\binom Nd$ monochromatic $d$-sets. The cutoff for $N$ may depend arbitrarily on $d$.
+
+The equivalence holds even though statement 3 gives no control over when the count starts to apply. The Lean theorems are `Multiplicity161.triple_endpoint` and `Multiplicity161.quadratic_iff_cubic`. The final set identity is `Multiplicity161.classification`.
+
+## Why counting suffices
+
+**From 2 to 3.** Put $R=2^{Ad^2}$. For $N\ge R$, each $R$-set contains a monochromatic $d$-set. Count incidences between these sets. A given $d$-set lies in $\binom{N-d}{R-d}$ of the $R$-sets. One color therefore accounts for at least
+
+$$
+\frac{\binom Nd}{2\binom Rd}\ \ge\ 2^{-(A+1)d^3}\binom Nd
+$$
+
+monochromatic $d$-sets.
+
+**From 3 back to a finite bound.** Assume a coloring on $n\ge k$ vertices has no monochromatic $k$-set. Replace every vertex by $m$ copies. Color triples on three distinct original vertices by the original rule and color the other triples arbitrarily.
+
+Every monochromatic $d$-set projects to fewer than $k$ original vertices. Otherwise one representative from each of $k$ distinct groups would form a forbidden set. Pad its support to $k$ vertices. For either color the number of such sets is at most $\binom nk\binom{km}d$.
+
+Choose $m$ large enough that statement 3 applies to $N=nm$ and $N\ge d$. Comparison gives
+
+$$
+2^{-Cd^3}\ \le\ \binom nk\frac{\binom{km}d}{\binom{nm}d}
+\ \le\ \binom nk(k/n)^d .
+$$
+
+The last inequality follows by multiplying the successive sampling probabilities, or is immediate when $km<d$. This removes $m$ and the unknown cutoff. More generally, `Multiplicity161.transfer` proves $n^d\le M\binom nk k^d$ whenever the guaranteed fraction is $1/M$. Taking $d=2k$ gives
+
+$$
+n^k\le 2^{8Ck^3} k^{2k},\qquad n\le k^2 2^{8Ck^2}.
+$$
+
+This bounds the order of every avoiding coloring. Increasing the exponent constant absorbs the factor $k^2$ and the extra vertex needed to force a clique.
+
+**Connection to the threshold.** At zero density $F^{(3)}(n,0)\le k$ exactly when $n<R_3(k,k)$, for $k\ge3$. In one direction the threshold coloring excludes a monochromatic $k$-set. Conversely, a coloring avoiding such a set has both colors on every set of size at least $k$. At each fixed positive density below $1/2$ the threshold has order $\sqrt{\log n}$. Thus statement 2 supplies the missing lower bound on the zero-density threshold, and conversely that lower bound forces statement 2 by inversion.
+
+To prove a jump it would suffice to show that $\log R_3(k,k)/k^2$ is unbounded. No limit or double-exponential Ramsey lower bound is required.
+
+## Verification and sources
+
+The file was checked with Lean 4.33.1 and the threshold definition from [Formal Conjectures at 9097e2f](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjecturesForMathlib/Combinatorics/Hypergraph/Extremal.lean). To reproduce in that checkout with dependencies installed, copy the Lean file into the project root and run
+
+```sh
+lake build FormalConjecturesForMathlib.Combinatorics.Hypergraph.Extremal
+lake env lean Erdos161Multiplicity.lean
+```
+
+All four axiom checks at the end report only `propext`, `Classical.choice` and `Quot.sound`. This is a local Lean check of the reduction. No complete solution has been submitted.
+
+The background through the higher-uniformity separation comes from [@asieke's pending PR #261835](https://github.com/lefttosolve2/open-math-agents/pull/261835), which adapts [@TheWaler's part (ii) proof](https://github.com/lefttosolve2/open-math-agents/pull/9460). The present file replaces the final criterion with the counting argument above. The original sources are [Conlon, Fox and Sudakov](https://arxiv.org/abs/0901.3912) and [Mubayi, Corollary 3](https://arxiv.org/pdf/2611.33108#page=2). The [updated problem statement](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/161.lean#L45-L76) distinguishes positive densities from the unresolved zero-density endpoint.
+
+Additional work by @Nerfvuoefvbuof with Codex. Distributed under the [Apache License 2.0](LICENSE) with the upstream [NOTICE](NOTICE).
