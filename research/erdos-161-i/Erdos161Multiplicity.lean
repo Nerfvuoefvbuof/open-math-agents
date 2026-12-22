@@ -3139,3 +3139,166 @@ end Multiplicity161
 #print axioms Multiplicity161.quadratic_iff_cubic
 #print axioms Multiplicity161.triple_endpoint
 #print axioms Multiplicity161.classification
+
+/-!
+## An auxiliary coloring of pairs
+
+The counting criterion remains equivalent if we also require each counted
+set to have all its pairs the same color under an arbitrary second coloring.
+The pair color need not equal the triple color.
+-/
+open Finset Filter
+open scoped Classical
+namespace Multiplicity161
+open Mubayi.Ramsey
+variable {n k : ℕ}
+
+/-- Read pairs in increasing order. Values on the diagonal and below it are irrelevant. -/
+def UniformPairs (P : Fin n → Fin n → Bool) (S : Finset (Fin n)) : Prop :=
+  ∃ u, ∀ x ∈ S, ∀ y ∈ S, x < y → P x y = u
+
+noncomputable def encode (P : Fin n → Fin n → Bool)
+    (c : Finset (Fin n) → Bool) (e : Finset (Fin n)) : Bool :=
+  if UniformPairs P e then c e
+  else decide (∃ x ∈ e, ∃ y ∈ e, ∃ z ∈ e, x < y ∧ y < z ∧ P x y = P x z)
+
+private lemma rules (P : Fin n → Fin n → Bool) (c : Finset (Fin n) → Bool)
+    {x y z : Fin n} (h : x < y) (h' : y < z) :
+    (encode P c {x,y,z} = true → P x y = P x z) ∧
+    (encode P c {x,y,z} = false → P x y = P x z → P y z = P x y) := by
+  unfold encode
+  split
+  · rename_i hu
+    obtain ⟨u,hu⟩ := hu
+    have a := hu x (by simp) y (by simp) h
+    have b := hu x (by simp) z (by simp) (h.trans h')
+    have d := hu y (by simp) z (by simp) h'
+    exact ⟨fun _ => a.trans b.symm,fun _ _ => d.trans a.symm⟩
+  · constructor
+    · intro ht
+      obtain ⟨i,hi,j,hj,l,hl,hij,hjl,he⟩ := of_decide_eq_true ht
+      simp only [mem_insert,mem_singleton] at hi hj hl
+      grind
+    · intro hf he
+      exact False.elim ((of_decide_eq_false hf)
+        ⟨x,by simp,y,by simp,z,by simp,h,h',he⟩)
+
+private lemma group (S : Finset (Fin n)) (h : 2*k ≤ #S) (f : Fin n → Bool) :
+    ∃ T ⊆ S, #T = k ∧ ∃ u, ∀ x ∈ T, f x = u := by
+  have hs := card_filter_add_card_filter_not (s:=S) (fun x => f x = false)
+  by_cases ha : k ≤ #(S.filter fun x => f x = false)
+  · obtain ⟨T,ht,e⟩ := exists_subset_card_eq ha
+    exact ⟨T,ht.trans (filter_subset ..),e,false,fun _ hx => (mem_filter.mp (ht hx)).2⟩
+  · have hb : k ≤ #(S.filter fun x => ¬ f x = false) := by omega
+    obtain ⟨T,ht,e⟩ := exists_subset_card_eq hb
+    refine ⟨T,ht.trans (filter_subset ..),e,true,fun x hx => ?_⟩
+    simpa using (mem_filter.mp (ht hx)).2
+
+/-- A monochromatic set of size 2k for the encoded coloring contains a
+    jointly monochromatic k-set, preserving the triple color. -/
+theorem extract_joint (P : Fin n → Fin n → Bool) (c : Finset (Fin n) → Bool)
+    {b : Bool} {S : Finset (Fin n)} (hk : 0 < k) (hs : 2*k ≤ #S)
+    (hm : Mono 3 (encode P c) b S) :
+    ∃ T ⊆ S, #T = k ∧ UniformPairs P T ∧ Mono 3 c b T := by
+  have ne : S.Nonempty := card_pos.mp (by omega)
+  have tri (x y z : Fin n) (hx : x ∈ S) (hy : y ∈ S) (hz : z ∈ S)
+      (h : x < y) (h' : y < z) : encode P c {x,y,z} = b :=
+    hm _ (insert_subset hx (insert_subset hy (singleton_subset_iff.mpr hz)))
+      (by simp [h.ne,h'.ne,(h.trans h').ne])
+  suffices ∃ T ⊆ S, #T = k ∧ UniformPairs P T by
+    obtain ⟨T,ht,hk',u,hu⟩ := this
+    refine ⟨T,ht,hk',⟨u,hu⟩,fun e he h3 => ?_⟩
+    have hp : UniformPairs P e := ⟨u,fun x hx y hy => hu x (he hx) y (he hy)⟩
+    simpa only [encode,if_pos hp] using hm e (he.trans ht) h3
+  cases b
+  · let a := S.min' ne
+    have ha : a ∈ S := S.min'_mem ne
+    obtain ⟨T,ht,hk',u,hu⟩ := group S hs (P a)
+    refine ⟨T,ht,hk',u,fun x hx y hy hxy => ?_⟩
+    rcases (show a ≤ x from S.min'_le _ (ht hx)).eq_or_lt with e | h
+    · rw [← e]; exact hu y hy
+    · exact ((rules P c h hxy).2 (tri a x y ha (ht hx) (ht hy) h hxy)
+        ((hu x hx).trans (hu y hy).symm)).trans (hu x hx)
+  · let a := S.max' ne
+    have ha : a ∈ S := S.max'_mem ne
+    obtain ⟨T,ht,hk',u,hu⟩ := group S hs (fun x => P x a)
+    refine ⟨T,ht,hk',u,fun x hx y hy hxy => ?_⟩
+    rcases (show y ≤ a from S.le_max' _ (ht hy)).eq_or_lt with e | h
+    · rw [e]; exact hu x hx
+    · exact ((rules P c hxy h).1 (tri x y a (ht hx) (ht hy) ha hxy h)).trans (hu x hx)
+
+noncomputable def jointSets (k : ℕ) (P : Fin n → Fin n → Bool)
+    (c : Finset (Fin n) → Bool) (b : Bool) :=
+  (Erdos161Sup.Clique k 3 c b).filter (UniformPairs P)
+
+def JointCubic : Prop :=
+  ∃ C : ℕ, ∀ k : ℕ, 0 < k → ∀ᶠ n : ℕ in atTop,
+    ∀ (P : Fin n → Fin n → Bool) (c : Finset (Fin n) → Bool),
+      ∃ b, n.choose k ≤ 2^(C*k^3) * (jointSets k P c b).card
+
+/-- Count extensions of each extracted k-set to a 2k-set.
+    The incidence cancellation follows Erdos161Sup.mono_count. -/
+lemma joint_count (P : Fin n → Fin n → Bool) (c : Finset (Fin n) → Bool)
+    (b : Bool) (hk : 0 < k) (hn : 2*k ≤ n) {M : ℕ}
+    (h : n.choose (2*k) ≤ M * (Erdos161Sup.Clique (2*k) 3 (encode P c) b).card) :
+    n.choose k ≤ (M * (2*k).choose k) * (jointSets k P c b).card := by
+  let A := (univ : Finset (Fin n)).powersetCard (2*k)
+  let J := jointSets k P c b
+  let extd (Y : Finset (Fin n)) := A.filter (Y ⊆ ·)
+  have cover : Erdos161Sup.Clique (2*k) 3 (encode P c) b ⊆ J.biUnion extd := by
+    intro X hX
+    obtain ⟨hx,hm⟩ := mem_filter.mp hX
+    have mono : Mono 3 (encode P c) b X := fun e he h3 => of_decide_eq_true (hm e he h3)
+    obtain ⟨T,ht,sz,hp,hc⟩ := extract_joint P c hk (mem_powersetCard.mp hx).2.ge mono
+    have htJ : T ∈ J := mem_filter.mpr ⟨mem_filter.mpr
+      ⟨mem_powersetCard.mpr ⟨subset_univ _,sz⟩,fun e he h3 => decide_eq_true (hc e he h3)⟩,hp⟩
+    exact mem_biUnion.mpr ⟨T,htJ,mem_filter.mpr ⟨hx,ht⟩⟩
+  have hd : k ≤ 2*k := by omega
+  have extSize (Y : Finset (Fin n)) (hy : Y ∈ J) :
+      (extd Y).card ≤ (n-k).choose (2*k-k) := by
+    have sz : Y.card = k := (mem_powersetCard.mp
+      (mem_filter.mp (mem_filter.mp hy).1).1).2
+    unfold extd A
+    rw [card_filter_powersetCard_subset _ _ _ (subset_univ _) (sz ▸ hd), sz]
+    simp
+  have hb := h.trans (Nat.mul_le_mul_left M
+    ((card_le_card cover).trans (card_biUnion_le_card_mul J extd _ extSize)))
+  apply Nat.le_of_mul_le_mul_right _ (Nat.choose_pos (Nat.sub_le_sub_right hn k))
+  rw [← Nat.choose_mul hd]
+  exact (Nat.mul_le_mul_right ((2*k).choose k) hb).trans_eq (by unfold J; ac_rfl)
+
+theorem cubic_iff_joint : Cubic ↔ JointCubic := by
+  constructor
+  · rintro ⟨C,hC⟩
+    refine ⟨8*C+2,fun k hk => ?_⟩
+    have hm : 2^(C*(2*k)^3) * (2*k).choose k ≤ 2^((8*C+2)*k^3) := by
+      refine (Nat.mul_le_mul_left _ (Nat.choose_le_two_pow (2*k) k)).trans ?_
+      rw [← pow_add]
+      apply Nat.pow_le_pow_right (by decide : 0 < 2)
+      have h1 : k ≤ k^3 := by rw [pow_succ]; exact Nat.le_mul_of_pos_left _ (by positivity)
+      calc
+        _ ≤ C*(2*k)^3 + 2*k^3 := Nat.add_le_add_left (Nat.mul_le_mul_left 2 h1) _
+        _ = _ := by ring
+    have hu := hC (2*k) (by positivity)
+    unfold Many at hu
+    filter_upwards [hu,eventually_ge_atTop (2*k)] with n h hn
+    intro P c
+    obtain ⟨b,hb⟩ := h (encode P c)
+    exact ⟨b,(joint_count P c b hk hn hb).trans (Nat.mul_le_mul_right _ hm)⟩
+  · rintro ⟨C,hC⟩
+    refine ⟨C,fun k hk => ?_⟩
+    unfold Many
+    filter_upwards [hC k hk] with n h
+    intro c
+    obtain ⟨b,hb⟩ := h (fun _ _ => false) c
+    exact ⟨b,hb.trans (Nat.mul_le_mul_left _ (card_le_card (filter_subset _ _)))⟩
+
+theorem joint_endpoint {α : ℝ} (ha : 0 < α) (hu : α < 1/2) :
+    ((fun n => (Hypergraph.balancedColoringThreshold n 3 α : ℝ)) =Θ[atTop]
+       (fun n => (Hypergraph.balancedColoringThreshold n 3 0 : ℝ))) ↔ JointCubic :=
+  (triple_endpoint ha hu).trans cubic_iff_joint
+
+end Multiplicity161
+
+#print axioms Multiplicity161.extract_joint
+#print axioms Multiplicity161.joint_endpoint

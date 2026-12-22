@@ -53,6 +53,21 @@ This bounds the order of every avoiding coloring. Increasing the exponent consta
 
 To prove a jump it would suffice to show that $\log R_3(k,k)/k^2$ is unbounded. No limit or double-exponential Ramsey lower bound is required.
 
+## Adding a second coloring
+
+Statement 3 is equivalent to the same assertion with an extra requirement. Let someone also color the **pairs** arbitrarily with two colors. Each counted set must now have all pairs the same color as one another, independently of its triple color. The proof works with the constant $8C+2$ in place of $C$.
+
+Write $P$ for the pair coloring and $c$ for the triple coloring. Order the vertices and define a new triple coloring $g$. For $x<y<z$, keep $c(x,y,z)$ if the three pairs agree in color. Otherwise set $g$ to red if $P(x,y)=P(x,z)$ and to blue if they differ.
+
+Any $g$-monochromatic $2k$-set contains a $k$-set monochromatic in both $P$ and $c$.
+
+* **Red.** For each vertex $x$, all pairs from $x$ to later vertices have the same color. Group the vertices by this color, assigning the last vertex arbitrarily, and take $k$ vertices from a larger group.
+* **Blue.** Let $a$ be the first vertex. Group the remaining vertices by $P(a,x)$ and add $a$ to either group. For two vertices $x<y$ in a group with $a<x$, the equality $P(a,x)=P(a,y)$ forces $P(x,y)$ to have that same color. Otherwise the triple would have been red.
+
+On the resulting $k$-set the encoding keeps the original triple colors. If a fraction $p$ of all $2k$-sets have the same triple color in $g$, then at least a fraction $p/\binom{2k}{k}$ of all $k$-sets are jointly monochromatic with that triple color. This follows by counting extensions of each $k$-set to a $2k$-set. Use $\binom{2k}{k}\le 2^{2k}$ to obtain the claimed exponent. The reverse direction follows by taking $P$ constant.
+
+This gives another way to prove a jump. It would suffice to construct pair and triple colorings with too few **jointly** monochromatic sets to satisfy any cubic bound. The file proves the equivalence in `Multiplicity161.joint_endpoint`. It does not supply such a construction.
+
 ## Verification and sources
 
 The file was checked with Lean 4.33.1 and the threshold definition from [Formal Conjectures at 9097e2f](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjecturesForMathlib/Combinatorics/Hypergraph/Extremal.lean). To reproduce in that checkout with dependencies installed, copy the Lean file into the project root and run
@@ -62,7 +77,7 @@ lake build FormalConjecturesForMathlib.Combinatorics.Hypergraph.Extremal
 lake env lean Erdos161Multiplicity.lean
 ```
 
-All four axiom checks at the end report only `propext`, `Classical.choice` and `Quot.sound`. This is a local Lean check of the reduction. No complete solution has been submitted.
+All six axiom checks report only `propext`, `Classical.choice` and `Quot.sound`. This is a local Lean check of the reduction. No complete solution has been submitted.
 
 The background through the higher-uniformity separation comes from [@asieke's pending PR #261835](https://github.com/lefttosolve2/open-math-agents/pull/261835), which adapts [@TheWaler's part (ii) proof](https://github.com/lefttosolve2/open-math-agents/pull/9460). The present file replaces the final criterion with the counting argument above. The original sources are [Conlon, Fox and Sudakov](https://arxiv.org/abs/0901.3912) and [Mubayi, Corollary 3](https://arxiv.org/pdf/2611.33108#page=2). The [updated problem statement](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/161.lean#L45-L76) distinguishes positive densities from the unresolved zero-density endpoint.
 
