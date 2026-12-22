@@ -1,12 +1,25 @@
 # Erdős 161(i) · Partial results for triples
 
-**A bound at every start for arbitrary colorings.** Fix $a\ge2^{42}$ in advance, $A=aT^2$ and $N\ge2^A$. For large $T$, [one color works at every positive integer start](Pattern.md), with all optimizer ties allowed.
+**How much improvement would decide the problem?** Fix an integer $a\ge2^{42}$ in advance, $A=aT^2$, $N\ge2^A$. The [rate reduction](Threshold.md) proves that **either** of these lower bounds on the normalized saving from $3/5$, with a constant $c>0$ and all sufficiently large starting prices in the middle interval, would imply a uniform positive saving after choosing a suitable fixed coefficient.
+
+| Starting prices | Sufficient saving |
+| --- | --- |
+| All integer starts | $c(\log_2 s)/s$ |
+| Only the original grid $s=6\cdot2^i$ | $c/\sqrt s$ |
+
+These are written equivalences with the quadratic Ramsey bound for triples. They allow the cheaper color and optimizer at each price. Neither rate is established in full.
+
+**One prescribed test.** The [fourteen-point construction](Fourteen.md) reduces the problem to making a non-strict inequality strict at a specified integer price. [Lean](Erdos161Fourteen.lean) checks the small design, the bound and the fact that equality forces exactly 78 omissions at every position at the first price. The implication from the hypothetical Ramsey counterexamples is written mathematics.
+
+**A sharper unconditional estimate at high prices.** For $s$ comparable to $T^2$ with $s\le A$, [rounding](Rounding.md) saves at least $(3/5)T\log_2 T-O(T)$ in both colors. The [Lean proof](Erdos161Rounding.lean) checks the finite inequalities. This gives the integer rate above for bounded ratios $A/s$ with a constant depending on the ratio bound.
+
+**A larger saving at every start for arbitrary colorings.** With the same parameters and large $T$, [one color works at every positive integer start](Weighted.md), with all optimizer ties allowed.
 
 $$
-s q_s+2s q_{2s}\le \frac35AT-\max\{\delta(s)AT,\ 0.19T\log_2 T\}.
+s q_s+2s q_{2s}\le \frac35AT-\max\{\delta_*(s)AT,\ 0.19T\log_2 T\}.
 $$
 
-The explicit $\delta(s)>0$ is independent of $T$ and the coloring. This gives a fixed improvement on **any preassigned finite interval** with the same $a$. The saving deteriorates as $s$ grows. [Lean](Erdos161Pattern.lean) checks the deficit and copying inequalities. The pattern construction and the simultaneous conclusion are written proofs.
+The explicit $\delta_*(s)>0$ improves the [earlier estimate](Pattern.md) and is independent of $T$ and the coloring. It still tends to zero. [Lean](Erdos161Weighted.lean) checks the logarithmic averaging and selection inequalities. The proof for all starts and the [limitation of using only the degrees](Weighted.md#5-why-a-degree-bound-alone-does-not-give-a-uniform-fraction) are written arguments.
 
 **A fixed $0.59$ bound if the size can vary.** For $20\mid T$, with the same budget $A$, one of $0.90T,0.95T,T$ works for both colors at every dyadic start. The chosen size can depend on the coloring. The [Lean proof](Erdos161Sizes.lean) uses the equivalent cap on active positions for the omission count. When the coefficient $a$ stays fixed as the size changes, the [written comparison](Sizes.md#3-keeping-the-coefficient-fixed-instead) locates all possible $0.59$ violations for a given color at a single dyadic start across the sizes from $0.65T$ through $T$ on a common host.
 
