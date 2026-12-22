@@ -1,6 +1,6 @@
 # One graph supporting both colors at every edge
 
-**Written partial result for ErdÅ‘s 161(i).** This note combines the [link theorem](Pivots.md) with the [tests on pairs](Sweeps.md). We find one graph in which every edge has both red and blue witnesses. All three edges of every tested triple remain in that graph. The graph exists under the hypothesis of a counterexample to the desired Ramsey bound. [Section 4](#4-direct-implication-from-large-sums-in-both-colors) gives the same conclusion directly from large sums in both colors, even allowing some monochromatic sets. Section 5 explains the remaining gap.
+**Written partial result for Erdős 161(i).** This note combines the [link theorem](Pivots.md) with the [tests on pairs](Sweeps.md). We find one graph in which every edge has both red and blue witnesses. All three edges of every tested triple remain in that graph. The graph exists under the hypothesis of a counterexample to the desired Ramsey bound. [Section 4](#4-direct-implication-from-large-sums-in-both-colors) gives the same conclusion directly from large sums in both colors, even allowing some monochromatic sets. Section 5 explains the remaining gap.
 
 ## 1. Statement
 
@@ -29,14 +29,14 @@ $$
 **Theorem.** There is a graph $G$ on the vertices of the coloring with at least $\gamma n^t/2$ ordered $t$-cliques. For every edge $xy$ of $G$ all three statements hold.
 
 * At least $\gamma n^{t-2}/2$ ordered $t$-cliques in $G$ contain $xy$.
-* For each target color there is a test satisfying (1)â€“(2) whose support contains $xy$ and is entirely inside $G$. Thus at least $15/16$ of its tested completions there have the opposite color. This is a fraction of ordered triples. There are at least $\delta n/48$ distinct completing vertices in total, since each gives at most six orders. The auxiliary edges to anchors need not be in $G$.
+* For each target color there is a test satisfying (1)–(2) whose support contains $xy$ and is entirely inside $G$. Thus at least $15/16$ of its tested completions there have the opposite color. This is a fraction of ordered triples. There are at least $\delta n/48$ distinct completing vertices in total, since each gives at most six orders. The auxiliary edges to anchors need not be in $G$.
 * In the link at $x$ restricted to its neighbors in $G$, the vertex $y$ lies in both a red $r$-clique and a blue $r$-clique. The same holds with $x,y$ interchanged.
 
 The two link cliques concern triples through the center. The triples on the other vertices are unrestricted. For an optional simultaneous application, first use [the common subset theorem](Pivots.md#1-what-holds-on-the-common-set) with $D=64k^2$ on $2^{74k^2}$ or more vertices. It gives a set of size at least $2^{52k^2}$ where every link contains both colors of clique on every subset of the indicated size. Apply the result above inside that set.
 
 ## 2. Obtaining a test with no weak support edges
 
-Any graph $H$ containing at least $\gamma n^t$ ordered $t$-cliques admits a test of either prescribed target color satisfying (1)â€“(2), with support in $H$.
+Any graph $H$ containing at least $\gamma n^t$ ordered $t$-cliques admits a test of either prescribed target color satisfying (1)–(2), with support in $H$.
 
 Indeed repeat [the test extraction](Sweeps.md#2-a-test-inside-any-graph-with-many-cliques) with the present $R,\gamma$. Its initial score is at least $2^{(256-40/3-110)k^3}n^t>R^k n^t$. The three expectation bounds are unchanged in form, giving an initial test with
 
@@ -44,7 +44,7 @@ $$
 L_0\ge\delta n^3,\qquad U_0\le4 B^{3t}L_0,\qquad J_0\le L_0/256.
 $$
 
-As long as a support edge violates (2), delete that unordered pair from the test graph. This deletes all current passing triples containing it. A support edge has two nonanchor endpoints, so no anchor requirement changes. Deletions for insufficient $L_p$ lose at most $n^2\delta n/8\le L_0/8$ triples in total. For the others the lost count is at most $16$ times the number of newly lost target triples, so the total loss of this type is at most $16J_0$. We retain at least $L_0/2$, while $U$ and $J$ can only decrease. This gives (1)â€“(2).
+As long as a support edge violates (2), delete that unordered pair from the test graph. This deletes all current passing triples containing it. A support edge has two nonanchor endpoints, so no anchor requirement changes. Deletions for insufficient $L_p$ lose at most $n^2\delta n/8\le L_0/8$ triples in total. For the others the lost count is at most $16$ times the number of newly lost target triples, so the total loss of this type is at most $16J_0$. We retain at least $L_0/2$, while $U$ and $J$ can only decrease. This gives (1)–(2).
 
 ## 3. Removing pairs and counting cliques
 
