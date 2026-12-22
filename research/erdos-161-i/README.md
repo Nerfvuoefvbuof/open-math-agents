@@ -1,5 +1,17 @@
 # Erdős 161(i) · Partial results for triples
 
+**Overlapping red and blue completions.** Assume the covering graph has density at most $K/t$ on $n\ge2^{t^2}$ vertices, every 26-set has at least 572 blue triples, and no $t$-set is entirely blue. Use the exceptional edges and assignment rule below. Keep edges with at least $\sqrt n$ assigned red triples.
+
+* [Simultaneous overlap](Common.md) holds on a clique of $\Omega_K(\sqrt{t/\log t})$ vertices in the retained graph. Every pair in it gives red with all members of the same set of at least $n^{89/100}$ vertices, and blue with all members of another such set. [Repeated choices](Common.md#iterating-the-intersections) can be made inside either common neighborhood.
+* [Reverse triples](Common.md#5-reverse-triples) give disjoint sets $A,Z$ of orders at least $\Omega_K((t/\log t)^{1/13})$ and $\Omega_K(t^2/\log t)$ with all $AAZ$ triples red and all $AZZ$ triples blue. Their union is a clique in the retained graph.
+* For [completions assigned to the specified pair](Assigned.md), two groups of $\Omega_K(t/\sqrt{\log t})$ vertices each have at least $\sqrt n$ common assigned red completions and at least $\sqrt n$ common blue completions across every crossing pair. A [conditional example](Assigned.md#4-a-conditional-limit-for-a-prescribed-clique) examines the difficulty of prescribing the clique in advance.
+
+[Lean](Erdos161Common.lean) verifies the finite selection theorem, including the three assignment types. The counting, sampling and reverse-triple arguments are written proofs. The full triples case remains open. After building Erdos161Edges.olean, run
+
+~~~sh
+lake env lean -o Erdos161Common.olean Erdos161Common.lean
+~~~
+
 **Control of exceptional covering edges.** In the local question below, call a graph edge heavy if it has at least $13n/14$ red completions. Set aside red triples already covered by heavy edges. Assign each remaining red triple to any one of its covering edges.
 
 * [Necessary structure](Edges.md). With $n\ge2^{t^2}$, graph density at most $K/t$ and the 26-vertex test, absence of a blue $t$-clique forces a set of $\Omega_K(t^2/\log t)$ vertices where every pair is an exceptional edge with at least $\sqrt n$ assigned red completions. In particular, if the exceptional edges contain no graph clique of order $t$, the blue $t$-clique follows.
