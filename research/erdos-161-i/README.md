@@ -1,6 +1,17 @@
 # Erdős 161(i) · Partial results for triples
 
-**A single budget chosen before the coloring.** The [new initial-interval bound](Lists.md) gives $s q_s+2s q_{2s}\le0.55AT$ for all first scales $s\le a\log_2(a)/8$, simultaneously in one color. Here $A=aT^2$, $a\ge2^{42}$ and $N\ge2^A$. The [Lean proof](Erdos161Lists.lean) checks the conditional counting inequalities and the deduction from a covering estimate. The construction of that cover is a written proof. The cutoff still depends only on $a$.
+**Growing scales with a budget fixed before the coloring.** For $A=aT^2$ and each color separately, [at most one dyadic starting scale](Separation.md) can violate $s q_s+2s q_{2s}\le(6/11)(AT+1)$. This holds at all growth rates and for all choices among ties. [Lean](Erdos161Separation.lean) verifies the result. The possible exception depends on the coloring. The [three-layer construction](Frontier.md) relates a further fixed improvement for the better of two adjacent starts to the approximate Ramsey problem.
+
+**Growing intervals without an exception under additional hypotheses.** Take $a\ge2^{42}$ fixed and $N\ge2^A$. For large $T$ a single color has cost at most $0.55AT$ at every positive integer start through each applicable cutoff below.
+
+| Condition | Cutoff |
+| --- | --- |
+| [Each link graph has neighborhood VC dimension at most $D=o(T)$](Traces.md) | $a\log_2(T/D)/160$ |
+| [The family of link graphs has VC dimension at most $D_2=o(T^2)$ on pairs](Matrices.md) | $a\log_2(T^2/D_2)/250$ |
+
+The [row argument](Erdos161Traces.lean) and [finite VC dimension bound](Erdos161VC.lean) for the first result are Lean verified. The asymptotic parameter choices and second result are written proofs. [Failure at a slowly growing cutoff](Matrices.md#4-quantitative-shattering) forces a set of $T^{2-o(1)}$ pairs on which every color prescription is realized by at least $2^{T^2/2}$ third vertices.
+
+**An initial interval for all colorings.** The [initial-interval bound](Lists.md) gives $s q_s+2s q_{2s}\le0.55AT$ for all first scales $s\le a\log_2(a)/8$, simultaneously in one color. Here $A=aT^2$, $a\ge2^{42}$ and $N\ge2^A$. The [Lean proof](Erdos161Lists.lean) checks the conditional counting inequalities and the deduction from a covering estimate. The construction of that cover is a written proof. The cutoff still depends only on $a$.
 
 **What a growing cutoff would imply.** The [fixed-budget reduction](Prefix.md) relates a single prescribed pair to a count of minority-color triples. For example, a uniform fixed gap at the dyadic scale just below or equal to $T$ would be equivalent to finding a $k$-set with $O(k^2)$ errors in every coloring on $2^{Bk^2}$ vertices for some constant $B$. This would imply $R_3(k,k)\le 2^{O(k^4)}$. [Lean](Erdos161Prefix.lean) verifies the finite implication from an error guarantee. The [reverse implication](Layers.md) is written mathematics. The error guarantee at this cutoff remains open.
 
@@ -8,7 +19,7 @@
 
 With the coefficient fixed in advance, a [replacement count](Twins.md) gives a [Lean-verified](Erdos161Twins.lean) bound of $0.59AT$ when $10s\le A<11s$, $384\cdot2^{A-10s}\le T$ and the stated size conditions hold. It also gives bounds at other integer ratios. For **arbitrary** pairs, a [written entropy argument](Saving.md) saves at least $0.19T\log_2 T$ from $0.6AT$ for large $T$ in one color. This saving vanishes after normalization. A [conditional construction at nearby tuple sizes](Aligned.md) gives a strict inequality that would suffice on a prescribed sequence of dyadic pairs.
 
-**The unresolved step** is a fixed normalized saving for all colorings and all intermediate pairs with one coefficient chosen in advance. Neither the choice among three budgets nor the logarithmic saving establishes this.
+**The unresolved step** is a fixed normalized saving for all colorings and all intermediate pairs with one coefficient chosen in advance. The possible exceptional start remains uncontrolled for general colorings, even at a single prescribed dyadic start tending to infinity with $s=o(T^2)$.
 
 **Consecutive scales.** The [joint estimate](Bands.md) bounds any run of intermediate scales in either color. For two consecutive scales the coefficient is $3/5$, improving on the $2/3$ from adding two separate estimates. [Lean](Erdos161Bands.lean) verifies the full formula. The [single-penalty test](Matching.md) and its [Lean proof](Erdos161Matching.lean) show that finding an optimum with even one position outside a matching of omitted triples would suffice, with the stated uniform quantifiers.
 
