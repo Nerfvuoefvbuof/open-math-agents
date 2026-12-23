@@ -1,5 +1,16 @@
 # Erdős 161(i) · Partial results for triples
 
+**Triples meeting three cliques.** Under the same 26-vertex test and no-blue-clique assumption as below, a [selected path of nested cliques](Nested.md) has all triples meeting three distinct groups blue. For $m$ groups of $h$ vertices with $m^{14}h^{26}\le c\,t/\log_2 t$, the color of **every** triple meeting multiple groups is determined. It is red exactly when its first two vertices come from the same earlier group. All the groups together form a clique in the retained graph.
+
+* A [final blue clique](Nested.md#5-total-size-and-a-final-blue-clique) has size $\Omega((t^2/(m\log t))^{1/5})$. Any one vertex per earlier group can join it simultaneously. The [common neighborhoods](Nested.md#1-result) on both branches still have at least $n^{89/100}$ points.
+* If triples with two vertices in a later nonterminal group are left unspecified, $m^{14}h^{13}\le c\,t/\log_2 t$ suffices. The three-group conclusion and the extension of the final blue clique both persist.
+
+The [Lean file](Erdos161Nested.lean) checks the potential and selection lemmas, including the backward choice that forces the three-group colors. The sampling and combined construction are written proofs. The guaranteed blue size still falls short of $t$. After building Erdos161Common.olean, run
+
+~~~sh
+lake env lean -o Erdos161Nested.olean Erdos161Nested.lean
+~~~
+
 **Overlapping red and blue completions.** Assume the covering graph has density at most $K/t$ on $n\ge2^{t^2}$ vertices, every 26-set has at least 572 blue triples, and no $t$-set is entirely blue. Use the exceptional edges and assignment rule below. Keep edges with at least $\sqrt n$ assigned red triples.
 
 * [Simultaneous overlap](Common.md) holds on a clique of $\Omega_K(\sqrt{t/\log t})$ vertices in the retained graph. Every pair in it gives red with all members of the same set of at least $n^{89/100}$ vertices, and blue with all members of another such set. [Repeated choices](Common.md#iterating-the-intersections) can be made inside either common neighborhood.
