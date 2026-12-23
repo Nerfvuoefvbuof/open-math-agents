@@ -1,5 +1,16 @@
 # Erdős 161(i) · Partial results for triples
 
+**Selecting a blue clique from sparse red links.** Two conditional proofs reach $2^{O(t^2)}$.
+
+* [Sparsity on smaller sets](ThinLinks.md) allows common-receiver steps to alternate with steps using only one red link. Failure forces concentrated link graphs on the same large set where compatible receivers are sparse. A link with low overall edge density must then contain many disjoint sets of much higher density.
+* [Overlap of sparse sets](LinkOverlap.md) uses single-scale triangle counts under an additional bound on pair frequencies or intersections of two links. Without that bound, a global triangle estimate still gives [many compatible choices of pairs](LinkOverlap.md#4-what-survives-without-the-intersection-bound) and a restriction on nearly maximal blue cliques.
+
+The unrestricted case remains open here. [Lean](Erdos161ThinLinks.lean) checks eleven finite steps. The sampling, iteration and asymptotic arguments are written proofs. With Erdos161Extension.olean available, run
+
+~~~sh
+lake env lean -o Erdos161ThinLinks.olean Erdos161ThinLinks.lean
+~~~
+
 **The two-order Ramsey problem.** [Common receivers](Extensions.md) gives a sufficient condition for the quadratic bound and simultaneous restrictions in any counterexample. There is a large subset where even approximate common receivers are sparse for 61 combinations of source size and allowed misses. A separate argument forces sparse triangles in many red links when seven-point patterns with at most two blue triples are frequent.
 
 [The first-pair argument](PairBarrier.md) faces a worst-case cost of at least $\Omega((t/\log^2 t)^{211/71})$ in an abstract decision tree, even with adaptive thresholds. This only limits the specified proof strategy. The unrestricted one-way case and Erdős 161(i) for triples remain open here.
