@@ -1,5 +1,15 @@
 # Erdős 161(i) · Partial results for triples
 
+**Crossing edges between large groups.** The [new selection theorem](Crossing.md) handles arbitrary sparse covering graphs on the rows constructed in [CoreRows](CoreRows.md). It gives a blue clique of size at least $t$ under bounds on the total size and overlap of the forced red lists. It allows order $n^2/t$ crossing edges. A [mixed count](Crossing.md#3-crossing-edges-between-red-neighbors) and [joint selection bounds](MixedCounts.md) control how many survive. The same proof allows [setting aside source rows for individual receivers](Crossing.md#6-setting-aside-whole-rows-for-individual-points).
+
+A [construction with two destinations per pair](RowObstruction.md) satisfies every local test at exponential host size and keeps all three normalized overlap counts bounded below on large rows even when the cover is replaced. It has large blue cliques. The full triples case remains open.
+
+[Lean](Erdos161Crossing.lean) checks ten finite estimates. The probabilistic and asymptotic proofs are written out in the notes. After building Erdos161Reciprocal.olean, run
+
+~~~sh
+lake env lean -o Erdos161Crossing.olean Erdos161Crossing.lean
+~~~
+
 **Simultaneous overlap in both directions.** Three results sharpen what must happen if a blue $t$-clique is absent.
 
 * [Large rows in arbitrary sparse covers](CoreRows.md) give one family of forced assignments with at least $c_K n/t$ receivers per pair and at least $c_K m/t$ different source rows per receiver, out of $m$ rows. In at least half the rows, the active pairs contain cliques of size $n^{c_K}$ up to rounding. A second version also requires many blue completions.
