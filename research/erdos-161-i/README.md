@@ -1,5 +1,16 @@
 # Erdős 161(i) · Partial results for triples
 
+**When a pair reaches many groups.** Two new results control how the assigned red triples are distributed.
+
+* [Lists viewed from both ends](TwoWay.md) allow a pair to reach arbitrarily many groups when each receiver has few mutually separated sources. This can be combined with the earlier forward condition, with a new inverse-polynomial allowance for exceptions. In a putative counterexample a [single remaining family](TwoWay.md#4-a-simultaneous-obstruction-in-every-putative-counterexample) must spread in both directions.
+* [Two counts of repeated hits](Diffuse.md) give a different test in groups of size $H$. Under bounded average external load in units of $H$ and both small square sums, we can take any fixed number of points from almost every group and keep all triples blue. This also applies with few crossing graph edges. A [grid example](Diffuse.md#5-one-point-per-group-can-still-destroy-the-gain) shows why controlling the number of hits of a pair in each target group alone can fail.
+
+These are partial results. For arbitrary sparse covers the full triples problem remains open. [Lean](Erdos161Diffuse.lean) checks the finite selection and inequality steps described in the notes. The probabilistic and asymptotic arguments are written proofs. After building Erdos161Loads.olean, run
+
+~~~sh
+lake env lean -o Erdos161Diffuse.olean Erdos161Diffuse.lean
+~~~
+
 **How concentrated can the red completions be?** The fourteen local tests allow every covering edge to have $(1-o(1))n$ red completions. In [a simple example](Loads.md#2-almost-all-vertices-can-complete-every-covering-edge-in-red) even the best assignment of red triples to arbitrary pairs misses the strict budget. Another [construction](Loads.md#3-a-sharp-cutoff-for-passing-to-a-subset) has a sharp logarithmic cutoff for how large a subset can pass the test. Both contain blue $t$-cliques.
 
 * [An overlap condition forces a blue clique](Spread.md#1-the-overlap-condition) if each assigned list is covered by a bounded number of cliques of one graph of density $O(1/t)$. A total of $n^3 2^{-At}$ exceptions is allowed for a sufficiently large fixed $A$. This uses the 26-test and the original sparse covering graph.
