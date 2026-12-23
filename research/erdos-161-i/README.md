@@ -1,5 +1,16 @@
 # Erdős 161(i) · Partial results for triples
 
+**The two-order Ramsey problem.** [Common receivers](Extensions.md) gives a sufficient condition for the quadratic bound and simultaneous restrictions in any counterexample. There is a large subset where even approximate common receivers are sparse for 61 combinations of source size and allowed misses. A separate argument forces sparse triangles in many red links when seven-point patterns with at most two blue triples are frequent.
+
+[The first-pair argument](PairBarrier.md) faces a worst-case cost of at least $\Omega((t/\log^2 t)^{211/71})$ in an abstract decision tree, even with adaptive thresholds. This only limits the specified proof strategy. The unrestricted one-way case and Erdős 161(i) for triples remain open here.
+
+[Lean](Erdos161Extension.lean) checks twelve finite statements, including all 61 numerical certificates. [Python](check_extension.py) recomputes the table independently. The graph, probability and iterative arguments are written proofs. With Erdos161OneWay.olean available, run
+
+~~~sh
+lake env lean -o Erdos161Extension.olean Erdos161Extension.lean
+python check_extension.py
+~~~
+
 **One-way red interactions.** Three new partial results use the absence of a blue $t$-clique.
 
 * [Successive sets of receivers](OneWay.md) give a contradiction with three layers and force a blue clique of order $t/\sqrt{\log t}$ with two, at source size $2^{\Omega(t^2)}$. Each later layer must receive from pairs across the entire earlier union. No red triples are required in the reverse direction. There is also a simultaneous avoidance result for arbitrary sparse covers.
