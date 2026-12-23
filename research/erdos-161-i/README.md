@@ -1,5 +1,18 @@
 # Erdős 161(i) · Partial results for triples
 
+**One-way red interactions.** Three new partial results use the absence of a blue $t$-clique.
+
+* [Successive sets of receivers](OneWay.md) give a contradiction with three layers and force a blue clique of order $t/\sqrt{\log t}$ with two, at source size $2^{\Omega(t^2)}$. Each later layer must receive from pairs across the entire earlier union. No red triples are required in the reverse direction. There is also a simultaneous avoidance result for arbitrary sparse covers.
+* [Distinct receivers in arbitrary covers](SourceRows.md) must grow at least linearly with the size of every sufficiently large internally blue set in certain large subsets of the rows. This excludes [one-way concentration in small pools with outliers](SourceRows.md#a-common-pool-with-outliers) under explicit size and overlap conditions.
+* [Only two orders](TwoOrders.md) are needed for the earlier eleven-order Ramsey family at the quadratic exponent. Even the case of linearly ordered classes with all mixed red interactions pointing forward is equivalent to this two-order problem. The new unconditional bound for the family is $2^{O(t^3\log t)}$.
+
+The full triples case remains open. [Lean](Erdos161OneWay.lean) checks sixteen finite steps. A [separate arithmetic check](check_oneway.py) covers all fourteen local tests in the ordered construction. The routing and sampling arguments are written proofs. After building Erdos161Returns.olean, run
+
+~~~sh
+lake env lean -o Erdos161OneWay.olean Erdos161OneWay.lean
+python check_oneway.py
+~~~
+
 **How the absence of a blue clique limits red overlap.** Assume the 26-point test and no blue $t$-clique.
 
 * [A single target set](TargetSets.md) of size $O(t)$ works for every pair of a graph clique of size $n^c$, with no graph edges between the clique and the targets. For any fixed $r$, every pair must reach at least $r+1$ separate target groups. Some receiver is hit by every pair of a clique of size $\Omega(t/\log t)$.
