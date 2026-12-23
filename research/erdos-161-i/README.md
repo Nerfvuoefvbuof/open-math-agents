@@ -1,5 +1,17 @@
 # Erdős 161(i) · Partial results for triples
 
+**Using both endpoints.** For a [separated family of pairs](Doubles.md#1-exact-test-on-a-family-of-pairs), taking $d$ pairs in full adds $d$ vertices but loses every other pair where both endpoints are blocked. The formula accounts for different doubles blocking different endpoints.
+
+* [A sufficient condition for a blue clique of size $t$](Doubles.md#2-a-sufficient-condition-that-forces-a-blue-t-clique) uses the number of red triples assigned to each covering edge. For instance at $n\ge 2^{t^2}$, fixed $K<48/47$ and graph density at most $K/t$, at most $n/(2t)$ assignments per edge suffice for all large $t$. The condition has not been derived from the local tests.
+* [Separated groups](Separated.md) now number at least $(1-o(1))t/K$, for each fixed group size $h$, under the 26-test and absence of a blue $t$-clique. This improves the earlier $t/(hK)$ estimate at cutoff $1-t^{-2}$. Each group is internally blue and every transversal is blue. For $h=2$ there are [linearly many possible doubles](Separated.md#5-one-double-with-many-choices-of-representatives), each compatible with a linear subfamily of other pairs.
+* A [conditional obstruction](Doubles.md#6-why-a-proof-using-all-the-groups-faces-a-barrier) explains why even two simultaneous doubles in separated groups would have a substantial Ramsey consequence.
+
+[Lean](Erdos161Doubles.lean) checks the endpoint selection formula and finite inequalities. The probabilistic, integral and spectral arguments are written proofs. The full triples question remains open. After building Erdos161Pairs.olean, run
+
+~~~sh
+lake env lean -o Erdos161Doubles.olean Erdos161Doubles.lean
+~~~
+
 **More compatible pairs.** Under the 26-vertex test, with $n\ge 2^{t^2}$ and no blue $t$-clique, two different estimates apply.
 
 * [Ordered pairs with all mixed colors specified](Pairs.md#1-ordered-pairs-with-all-mixed-colors-specified) improve the number of two-point groups from order $(t/\log t)^{1/14}$ to $(t/\log t)^{1/4}$. Any one vertex per pair can join the same final blue clique of order $(t^2/\log t)^{1/5}$. Large alternative blue neighborhoods are preserved at every pair.
