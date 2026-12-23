@@ -1,5 +1,16 @@
 # Erdős 161(i) · Partial results for triples
 
+**How concentrated can the red completions be?** The fourteen local tests allow every covering edge to have $(1-o(1))n$ red completions. In [a simple example](Loads.md#2-almost-all-vertices-can-complete-every-covering-edge-in-red) even the best assignment of red triples to arbitrary pairs misses the strict budget. Another [construction](Loads.md#3-a-sharp-cutoff-for-passing-to-a-subset) has a sharp logarithmic cutoff for how large a subset can pass the test. Both contain blue $t$-cliques.
+
+* [An overlap condition forces a blue clique](Spread.md#1-the-overlap-condition) if each assigned list is covered by a bounded number of cliques of one graph of density $O(1/t)$. A total of $n^3 2^{-At}$ exceptions is allowed for a sufficiently large fixed $A$. This uses the 26-test and the original sparse covering graph.
+* [If a blue clique is absent](Spread.md#3-many-pairs-must-escape-simultaneously), there is a covering-graph clique of size $t$ on which every pair needs at least $n2^{-O(t)}$ list deletions to satisfy the overlap condition. Red completions reaching many different groups remain the unresolved case.
+
+[Lean](Erdos161Loads.lean) checks the simultaneous group selection, fractional packing and finite estimates. The other arguments are written proofs. After building Erdos161Doubles.olean, run
+
+~~~sh
+lake env lean -o Erdos161Loads.olean Erdos161Loads.lean
+~~~
+
 **Using both endpoints.** For a [separated family of pairs](Doubles.md#1-exact-test-on-a-family-of-pairs), taking $d$ pairs in full adds $d$ vertices but loses every other pair where both endpoints are blocked. The formula accounts for different doubles blocking different endpoints.
 
 * [A sufficient condition for a blue clique of size $t$](Doubles.md#2-a-sufficient-condition-that-forces-a-blue-t-clique) uses the number of red triples assigned to each covering edge. For instance at $n\ge 2^{t^2}$, fixed $K<48/47$ and graph density at most $K/t$, at most $n/(2t)$ assignments per edge suffice for all large $t$. The condition has not been derived from the local tests.
