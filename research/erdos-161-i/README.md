@@ -1,5 +1,17 @@
 # Erdős 161(i) · Partial results for triples
 
+**Simultaneous overlap in both directions.** Three results sharpen what must happen if a blue $t$-clique is absent.
+
+* [Large rows in arbitrary sparse covers](CoreRows.md) give one family of forced assignments with at least $c_K n/t$ receivers per pair and at least $c_K m/t$ different source rows per receiver, out of $m$ rows. In at least half the rows, the active pairs contain cliques of size $n^{c_K}$ up to rounding. A second version also requires many blue completions.
+* [A stronger selection theorem](Reciprocal.md) removes one of the two previous square-sum assumptions entirely. It also gives a weaker alternative to the remaining assumption involving weighted triangles and connections within individual completion lists.
+* [A six-coordinate example](SixGrid.md) has simultaneous overlap, satisfies all fourteen tests and contains no blue $t$-clique. Its host has size $\Theta(t^6)$, below the required exponential size. The [integer certificate](check_grid.py) verifies the local arithmetic.
+
+The rows in the first result can have too many crossing graph edges for the second result. The full triples case remains open. [Lean](Erdos161Reciprocal.lean) checks finite estimates in both arguments. The probabilistic and asymptotic parts are written proofs. After building Erdos161Diffuse.olean, run
+
+~~~sh
+lake env lean -o Erdos161Reciprocal.olean Erdos161Reciprocal.lean
+~~~
+
 **When a pair reaches many groups.** Two new results control how the assigned red triples are distributed.
 
 * [Lists viewed from both ends](TwoWay.md) allow a pair to reach arbitrarily many groups when each receiver has few mutually separated sources. This can be combined with the earlier forward condition, with a new inverse-polynomial allowance for exceptions. In a putative counterexample a [single remaining family](TwoWay.md#4-a-simultaneous-obstruction-in-every-putative-counterexample) must spread in both directions.
