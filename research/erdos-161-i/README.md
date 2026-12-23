@@ -1,5 +1,16 @@
 # Erdős 161(i) · Partial results for triples
 
+**More compatible pairs.** Under the 26-vertex test, with $n\ge 2^{t^2}$ and no blue $t$-clique, two different estimates apply.
+
+* [Ordered pairs with all mixed colors specified](Pairs.md#1-ordered-pairs-with-all-mixed-colors-specified) improve the number of two-point groups from order $(t/\log t)^{1/14}$ to $(t/\log t)^{1/4}$. Any one vertex per pair can join the same final blue clique of order $(t^2/\log t)^{1/5}$. Large alternative blue neighborhoods are preserved at every pair.
+* [Linearly many groups](Pairs.md#6-linearly-many-groups-using-the-sparse-cover) are possible with a covering graph of density at most $K/t$ if only triples meeting three different groups are prescribed blue. The count for pairs is at least $t/(2K)-O_K(1/t)$ using a cutoff of $(1-t^{-2})n$ red completions. The original cutoff also gives a linear count with a smaller constant.
+
+The [Lean checks](Erdos161Pairs.lean) cover finite parts of both estimates. The combined constructions and sampling arguments are written proofs. The full triples case remains open. After building Erdos161Nested.olean, run
+
+~~~sh
+lake env lean -o Erdos161Pairs.olean Erdos161Pairs.lean
+~~~
+
 **Triples meeting three cliques.** Under the same 26-vertex test and no-blue-clique assumption as below, a [selected path of nested cliques](Nested.md) has all triples meeting three distinct groups blue. For $m$ groups of $h$ vertices with $m^{14}h^{26}\le c\,t/\log_2 t$, the color of **every** triple meeting multiple groups is determined. It is red exactly when its first two vertices come from the same earlier group. All the groups together form a clique in the retained graph.
 
 * A [final blue clique](Nested.md#5-total-size-and-a-final-blue-clique) has size $\Omega((t^2/(m\log t))^{1/5})$. Any one vertex per earlier group can join it simultaneously. The [common neighborhoods](Nested.md#1-result) on both branches still have at least $n^{89/100}$ points.
