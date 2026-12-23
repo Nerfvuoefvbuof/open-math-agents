@@ -1,5 +1,16 @@
 # Erdős 161(i) · Partial results for triples
 
+**How the absence of a blue clique limits red overlap.** Assume the 26-point test and no blue $t$-clique.
+
+* [A single target set](TargetSets.md) of size $O(t)$ works for every pair of a graph clique of size $n^c$, with no graph edges between the clique and the targets. For any fixed $r$, every pair must reach at least $r+1$ separate target groups. Some receiver is hit by every pair of a clique of size $\Omega(t/\log t)$.
+* [Red triples in the opposite direction](Returns.md) have few four-cliques in their link graphs if the forward graph stays dense on large subsets. Thus keeping the mixed triples in [the earlier construction](RowObstruction.md) while changing its internal triples cannot give a counterexample. A second result [avoids many specified return patterns](Returns.md#3-many-specified-return-patterns-at-once) simultaneously, with no density assumption.
+
+The full triples case remains open. The proof still allows one-way concentrations and patterns that need many different sets of receivers. [Lean](Erdos161Returns.lean) checks ten finite steps and numerical estimates. The selection, sampling and asymptotic proofs are written out in the notes. After building Erdos161Crossing.olean, run
+
+~~~sh
+lake env lean -o Erdos161Returns.olean Erdos161Returns.lean
+~~~
+
 **Crossing edges between large groups.** The [new selection theorem](Crossing.md) handles arbitrary sparse covering graphs on the rows constructed in [CoreRows](CoreRows.md). It gives a blue clique of size at least $t$ under bounds on the total size and overlap of the forced red lists. It allows order $n^2/t$ crossing edges. A [mixed count](Crossing.md#3-crossing-edges-between-red-neighbors) and [joint selection bounds](MixedCounts.md) control how many survive. The same proof allows [setting aside source rows for individual receivers](Crossing.md#6-setting-aside-whole-rows-for-individual-points).
 
 A [construction with two destinations per pair](RowObstruction.md) satisfies every local test at exponential host size and keeps all three normalized overlap counts bounded below on large rows even when the cover is replaced. It has large blue cliques. The full triples case remains open.
