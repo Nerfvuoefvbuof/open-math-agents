@@ -1,5 +1,11 @@
 # Erdős 161(i) · Partial results for triples
 
+**Common-receiver bounds allow concentration.** The [seven-part example](Concentration.md) passes the 22- and 23-point exclusions and gives at most $1260 n^{1/100}$ receivers for every qualifying source. Every red link still contains many disjoint dense sets inside every sufficiently large domain. A positive fraction of seven-point configurations have just two blue triples.
+
+[The transfer argument](Concentration.md#6-blue-cliques-and-the-strength-of-the-remaining-problem) shows that proving the quadratic exponent for this family would be equivalent to doing so for $R_3(4,t)$. The examples refuting the proposed exclusion have blue cliques. The full triples case remains open here. [Selecting pivots on specified pairs](SupportedPairs.md) gives another sufficient condition that allows unrestricted overlap on the other pairs.
+
+[Lean](Erdos161Concentration.lean) checks twelve finite steps. An [integer enumeration](check_concentration.py) checks the thresholds for one and several roles. The construction, probability estimates and selection arguments are written proofs. See [verification](Concentration.md#7-verification) for commands.
+
 **Selecting a blue clique from sparse red links.** Two conditional proofs reach $2^{O(t^2)}$.
 
 * [Sparsity on smaller sets](ThinLinks.md) allows common-receiver steps to alternate with steps using only one red link. Failure forces concentrated link graphs on the same large set where compatible receivers are sparse. A link with low overall edge density must then contain many disjoint sets of much higher density.
